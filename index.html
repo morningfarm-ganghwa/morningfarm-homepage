@@ -1,0 +1,2212 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide data-mood="morning">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta id="themeColor" name="theme-color" content="#F6F1E6">
+<title>농부의아침펜션</title>
+<script>
+(function(){
+  try{
+    var s = localStorage.getItem('mfp.mood');
+    if (s !== 'night' && s !== 'morning'){
+      s = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'morning';
+    }
+    document.documentElement.setAttribute('data-mood', s);
+  }catch(e){}
+})();
+</script>
+<style>
+/* ============ tokens ============ */
+:root{
+  --paper:#F6F1E6;
+  --paper-2:#FBF8F1;
+  --paper-3:#EFE7D5;
+  --ink:#1B2A21;
+  --ink-2:#565F4E;
+  --ink-3:#8B8B79;
+  --rule:#DCD1BA;
+  --rule-soft:#E8DFCB;
+  --forest:#23422F;
+  --forest-2:#3D6349;
+  --amber:#AE783A;
+  --amber-soft:#EBD7B4;
+  --btn-ink:#F8F2E3;
+  --shadow:0 24px 60px rgba(34,45,32,.10);
+  --shadow-sm:0 8px 24px rgba(34,45,32,.07);
+  --player-bg:rgba(251,248,241,.92);
+  /* artwork */
+  --art-sky-a:#FBF3E1;
+  --art-sky-b:#F1DEBE;
+  --art-sun:#E7A65C;
+  --art-glow:#FFDCA0;
+  --art-far:#CBD3BA;
+  --art-mid:#93A985;
+  --art-near:#3E6046;
+  --art-sea:#B4C9C9;
+  --art-house:#FCF5E5;
+  --art-roof:#8B5C3D;
+  --art-window:#F0B562;
+  --art-grass:#5F7F58;
+  --art-line:rgba(30,45,32,.10);
+  --radius:22px;
+}
+html[data-mood="night"]{
+  --paper:#111310;
+  --paper-2:#181B15;
+  --paper-3:#1F2319;
+  --ink:#EDE6D5;
+  --ink-2:#B2B6A5;
+  --ink-3:#7E8477;
+  --rule:#2C3026;
+  --rule-soft:#24281F;
+  --forest:#9CC3A4;
+  --forest-2:#C2DEC6;
+  --amber:#DCAA6B;
+  --amber-soft:#3E3121;
+  --btn-ink:#11150F;
+  --shadow:0 24px 60px rgba(0,0,0,.45);
+  --shadow-sm:0 8px 24px rgba(0,0,0,.35);
+  --player-bg:rgba(24,28,21,.93);
+  --art-sky-a:#141A15;
+  --art-sky-b:#2B2417;
+  --art-sun:#F1C68C;
+  --art-glow:#6F5527;
+  --art-far:#2D392D;
+  --art-mid:#223224;
+  --art-near:#162019;
+  --art-sea:#1E2B2B;
+  --art-house:#CFC4AC;
+  --art-roof:#5A3F2D;
+  --art-window:#F0B562;
+  --art-grass:#33503A;
+  --art-line:rgba(237,230,213,.09);
+}
+
+/* ============ base ============ */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Pretendard',system-ui,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  background:var(--paper);color:var(--ink);
+  line-height:1.72;letter-spacing:-.01em;
+  padding-bottom:calc(112px + env(safe-area-inset-bottom));
+  overflow-x:hidden;
+  transition:background .5s ease,color .5s ease;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
+h1,h2,h3,h4,p,dl,dd,dt,ol,ul,li,figure{margin:0}
+ol,ul{padding:0;list-style:none}
+::selection{background:var(--amber-soft);color:var(--forest)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:6px}
+
+.wrap{max-width:1140px;margin:0 auto;padding:0 clamp(20px,5.5vw,52px)}
+
+/* ============ header ============ */
+.top{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;gap:14px;
+  padding:calc(env(safe-area-inset-top) + 12px) clamp(16px,4.5vw,40px) 12px;
+  background:var(--paper);
+  background:color-mix(in srgb,var(--paper) 84%,transparent);
+  -webkit-backdrop-filter:blur(16px) saturate(1.1);
+  backdrop-filter:blur(16px) saturate(1.1);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s,background .5s;
+}
+.top.stuck{border-bottom-color:var(--rule-soft)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;margin-right:auto}
+.brand-mark{
+  width:32px;height:32px;flex:0 0 auto;border-radius:10px;
+  display:grid;place-items:center;
+  background:var(--forest);color:var(--btn-ink);
+}
+.brand-mark svg{width:17px;height:17px}
+.brand-txt{display:block;min-width:0}
+.brand-txt b{
+  display:block;font-family:'Hahmlet',serif;font-weight:600;
+  font-size:15.5px;line-height:1.2;letter-spacing:-.02em;
+}
+.brand-txt small{
+  display:block;font-family:'JetBrains Mono',monospace;
+  font-size:8.5px;letter-spacing:.18em;color:var(--ink-3);
+  margin-top:2px;
+}
+.nav{display:none;gap:26px;align-items:center}
+.nav a{
+  font-size:12.5px;font-weight:600;color:var(--ink-2);
+  letter-spacing:-.01em;padding:4px 0;
+  border-bottom:1px solid transparent;transition:color .2s,border-color .2s;
+}
+.nav a:hover{color:var(--ink);border-bottom-color:var(--amber)}
+.mood{
+  display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;
+  padding:8px 13px;border-radius:999px;
+  border:1px solid var(--rule);background:var(--paper-2);
+  font-size:11.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink-2);
+  transition:transform .15s,border-color .2s;
+}
+.mood:active{transform:scale(.97)}
+.mood svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tel-btn{
+  width:34px;height:34px;flex:0 0 auto;border-radius:50%;
+  display:grid;place-items:center;
+  background:var(--forest);color:var(--btn-ink);
+}
+.tel-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mood .ic-sun{display:none}
+html[data-mood="night"] .mood .ic-sun{display:block}
+html[data-mood="night"] .mood .ic-moon{display:none}
+
+/* ============ cover ============ */
+.cover{position:relative;isolation:isolate}
+.cover-photo{position:relative;overflow:hidden;background:var(--paper-3)}
+.cover-photo img{
+  display:block;width:100%;height:clamp(290px,54vh,530px);
+  object-fit:cover;object-position:50% 47%;
+  transition:opacity .7s ease;
+}
+.cover-photo .shot-night{position:absolute;inset:0;height:100%;opacity:0;object-position:50% 58%}
+html[data-mood="night"] .cover-photo .shot-day{opacity:0}
+html[data-mood="night"] .cover-photo .shot-night{opacity:1}
+.cover-photo::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,
+    rgba(9,14,10,.34) 0%,
+    rgba(9,14,10,.08) 16%,
+    rgba(9,14,10,0) 32%,
+    rgba(9,14,10,0) 60%,
+    color-mix(in srgb,var(--paper) 88%,transparent) 94%,
+    var(--paper) 100%);
+}
+.cover-stamp{
+  position:absolute;z-index:2;top:14px;left:clamp(18px,5vw,46px);
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.18em;
+  color:rgba(255,255,255,.9);text-transform:uppercase;
+  text-shadow:0 1px 12px rgba(0,0,0,.55);
+}
+.cover-stamp::before{content:"";display:block;width:18px;height:1px;background:currentColor;opacity:.75}
+.cover-in{
+  max-width:1140px;margin:0 auto;
+  padding:clamp(22px,4.6vw,40px) clamp(20px,5.5vw,52px) clamp(30px,6vw,54px);
+  display:flex;flex-direction:column;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;align-self:flex-start;
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:.16em;color:var(--ink-2);
+  background:color-mix(in srgb,var(--paper-2) 72%,transparent);
+  border:1px solid color-mix(in srgb,var(--rule) 80%,transparent);
+  padding:6px 11px;border-radius:999px;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.eyebrow i{width:5px;height:5px;border-radius:50%;background:var(--amber);display:block}
+.cover-logo{
+  margin:clamp(16px,3.5vw,26px) 0 0;
+  max-width:min(460px,88vw);width:100%;
+}
+.cover-logo img{display:block;width:100%;height:auto}
+.cover-logo .logo-night{display:none}
+html[data-mood="night"] .cover-logo .logo-day{display:none}
+html[data-mood="night"] .cover-logo .logo-night{display:block}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.cover h1{
+  font-family:'Hahmlet',serif;font-weight:500;
+  font-size:clamp(34px,11.2vw,88px);line-height:1.08;
+  letter-spacing:-.045em;color:var(--ink);
+  white-space:nowrap;
+  margin:clamp(16px,3.5vw,26px) 0 0;
+}
+.cover-lede{
+  margin-top:clamp(14px,3vw,22px);
+  font-family:'Hahmlet',serif;font-weight:400;
+  font-size:clamp(15px,3.6vw,19px);line-height:1.75;
+  color:var(--ink-2);letter-spacing:-.01em;
+  max-width:34ch;
+}
+.cover-meta{
+  display:flex;flex-wrap:wrap;gap:8px 26px;
+  margin-top:clamp(20px,4vw,30px);
+  padding-top:16px;border-top:1px solid var(--rule-soft);
+  max-width:520px;
+}
+.cover-meta div{display:flex;align-items:baseline;gap:8px}
+.cover-meta dt{
+  font-family:'JetBrains Mono',monospace;font-size:9.5px;
+  letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase;
+}
+.cover-meta dd{font-size:12.5px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.cover-acts{display:flex;flex-wrap:wrap;gap:9px;margin-top:clamp(20px,4vw,28px)}
+.cover-hint{
+  display:flex;align-items:center;gap:8px;margin-top:clamp(22px,4vw,32px);
+  font-size:11px;color:var(--ink-3);letter-spacing:.01em;
+}
+.cover-hint svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 22px;border-radius:12px;
+  font-size:13.5px;font-weight:700;letter-spacing:-.02em;
+  transition:transform .15s,background .2s,border-color .2s;
+}
+.btn:active{transform:scale(.975)}
+.btn-solid{background:var(--forest);color:var(--btn-ink);box-shadow:0 10px 26px color-mix(in srgb,var(--forest) 26%,transparent)}
+.btn-line{border:1px solid var(--rule);background:color-mix(in srgb,var(--paper-2) 70%,transparent);color:var(--ink)}
+.btn-line:hover{border-color:var(--ink-3)}
+.btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ============ sections ============ */
+.sec{padding:clamp(52px,11vw,104px) 0 0}
+.sec-head{
+  display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;
+  margin-bottom:clamp(24px,5vw,44px);
+}
+.idx{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  letter-spacing:.1em;color:var(--amber);padding-top:.45em;
+}
+.sec-head h2{
+  font-family:'Hahmlet',serif;font-weight:500;
+  font-size:clamp(27px,6.6vw,44px);line-height:1.22;letter-spacing:-.035em;
+}
+.sec-note{
+  grid-column:2;font-family:'JetBrains Mono',monospace;
+  font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);
+}
+
+/* stay */
+.stay-grid{display:grid;gap:clamp(26px,5vw,48px)}
+.statement{max-width:56ch}
+.statement p{
+  font-family:'Hahmlet',serif;font-weight:400;
+  font-size:clamp(16px,3.8vw,20px);line-height:1.95;letter-spacing:-.015em;
+  color:var(--ink-2);
+}
+.statement p + p{margin-top:1em}
+.statement p strong{color:var(--ink);font-weight:600}
+.statement .sign{
+  margin-top:1.4em;font-family:'JetBrains Mono',monospace;
+  font-size:10.5px;letter-spacing:.16em;color:var(--ink-3);
+  text-transform:uppercase;
+}
+.spec{border-top:1px solid var(--rule-soft)}
+.spec div{
+  display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:baseline;
+  padding:12px 0;border-bottom:1px solid var(--rule-soft);
+}
+.spec dt{
+  font-family:'JetBrains Mono',monospace;font-size:9.5px;
+  letter-spacing:.16em;color:var(--ink-3);text-transform:uppercase;
+}
+.spec dd{font-size:13.5px;font-weight:600;letter-spacing:-.015em;line-height:1.55;min-width:0}
+.spec dd a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule)}
+.spec dd small{display:block;font-size:11.5px;font-weight:500;color:var(--ink-3);margin-top:2px;letter-spacing:0}
+
+.rooms{display:grid;gap:clamp(14px,3vw,18px);margin-top:clamp(28px,5vw,40px)}
+.room{
+  position:relative;overflow:hidden;
+  border:1px solid var(--rule-soft);border-radius:var(--radius);
+  background:var(--paper-2);
+  box-shadow:var(--shadow-sm);
+  display:flex;flex-direction:column;
+}
+.room-media{display:grid;grid-template-columns:1fr;gap:2px;background:var(--rule-soft)}
+.room-shot{margin:0;min-width:0;background:var(--paper-3)}
+.room-shot .gal-btn{aspect-ratio:4/3;border:0;border-radius:0}
+.room-shot .gal-btn img{object-position:50% 50%}
+.room-shot-sub .gal-btn{aspect-ratio:16/5}
+.room-shot-sub .gal-btn img{object-position:64% 46%}
+.room-body{padding:15px 17px 16px;display:flex;flex-direction:column;gap:9px;position:relative;z-index:1}
+.room-top{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.room-k{
+  font-family:'JetBrains Mono',monospace;font-size:9px;
+  letter-spacing:.2em;color:var(--amber);text-transform:uppercase;
+}
+.room h3{font-family:'Hahmlet',serif;font-weight:500;font-size:22px;letter-spacing:-.03em;line-height:1.2}
+.room-price{
+  margin-left:auto;font-family:'Hahmlet',serif;font-size:18px;
+  font-weight:500;line-height:1;color:var(--ink);white-space:nowrap;
+}
+.room-price small{font-family:'Pretendard',sans-serif;font-size:10.5px;font-weight:600;color:var(--ink-3);margin-left:2px}
+.room-facts{display:grid;grid-template-columns:auto 1fr;gap:2px 9px;font-size:12.5px;line-height:1.62}
+.room-facts dt{
+  font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.14em;
+  color:var(--ink-3);text-transform:uppercase;padding-top:.5em;
+}
+.room-facts dd{font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.room p{position:relative;z-index:1;font-size:12.5px;line-height:1.75;color:var(--ink-2)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fine{
+  margin-top:14px;font-size:11.5px;line-height:1.7;color:var(--ink-3);
+  display:flex;gap:7px;align-items:flex-start;
+}
+.fine b{color:var(--ink-2);font-weight:600}
+
+/* spaces */
+.spaces{display:grid;gap:clamp(18px,4vw,26px)}
+.space{border-top:1px solid var(--rule-soft);padding-top:18px}
+.space-art{
+  position:relative;border-radius:16px;overflow:hidden;
+  background:var(--paper-3);
+  border:1px solid var(--rule-soft);
+  aspect-ratio:16/11;
+}
+.space-art svg{width:100%;height:100%}
+.space-body{display:flex;align-items:baseline;gap:10px;margin-top:14px}
+.space-body h3{
+  font-family:'Hahmlet',serif;font-weight:500;font-size:19px;
+  letter-spacing:-.025em;line-height:1.3;
+}
+.space-body span{
+  margin-left:auto;font-family:'JetBrains Mono',monospace;
+  font-size:9.5px;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase;
+}
+.space p{margin-top:6px;font-size:12.5px;line-height:1.72;color:var(--ink-2);max-width:36ch}
+
+/* gallery */
+.gallery{margin-top:clamp(32px,6.4vw,56px)}
+.gal-head{border-top:1px solid var(--rule-soft);padding-top:18px;margin-bottom:clamp(16px,3.4vw,22px)}
+.gal-k{
+  display:block;font-family:'JetBrains Mono',monospace;
+  font-size:9px;letter-spacing:.22em;color:var(--amber);text-transform:uppercase;
+}
+.gal-head h3{
+  margin-top:8px;font-family:'Hahmlet',serif;font-weight:500;
+  font-size:clamp(20px,4.8vw,27px);letter-spacing:-.03em;line-height:1.3;
+}
+.gal-head p{margin-top:7px;font-size:12.5px;line-height:1.72;color:var(--ink-2);max-width:48ch}
+.gal-feature{margin:0}
+.gal-btn{
+  display:block;width:100%;padding:0;overflow:hidden;position:relative;
+  border:1px solid var(--rule-soft);border-radius:16px;background:var(--paper-3);
+  cursor:zoom-in;-webkit-tap-highlight-color:transparent;
+}
+.gal-btn img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.gal-feature .gal-btn{aspect-ratio:16/10}
+.gal-feature .gal-btn img{object-position:50% 54%}
+.gal-feature figcaption,.gal-card figcaption{margin-top:9px;font-size:11.5px;line-height:1.6;color:var(--ink-3)}
+.gal-feature figcaption b,.gal-card figcaption b{color:var(--ink);font-weight:600}
+.gal-strip{
+  display:flex;gap:11px;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;margin-top:clamp(16px,3.4vw,22px);
+  margin-inline:calc(-1 * clamp(20px,5.5vw,52px));
+  padding-inline:clamp(20px,5.5vw,52px);padding-bottom:4px;
+}
+.gal-strip::-webkit-scrollbar{display:none}
+.gal-card{flex:0 0 auto;margin:0;scroll-snap-align:start;width:min(58vw,236px)}
+.gal-card .gal-btn{aspect-ratio:4/5;border-radius:14px}
+.gal-card .gal-btn img{object-position:50% 50%}
+.gal-card figcaption{max-width:26ch}
+.gal-card:nth-child(4) .gal-btn img{object-position:50% 42%}
+.gal-card:nth-child(5) .gal-btn img{object-position:30% 50%}
+.gal-card:nth-child(6) .gal-btn img{object-position:50% 44%}
+.gal-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:11px;margin-top:clamp(16px,3.4vw,22px);
+}
+.gal-grid .gal-card{width:auto;min-width:0}
+.gal-grid .gal-card .gal-btn{aspect-ratio:3/2;border-radius:14px}
+.gal-grid .gal-card figcaption{max-width:none}
+.gal-flowers .gal-grid .gal-btn{aspect-ratio:1/1}
+.gal-flowers .gal-grid .gal-card:nth-child(1) .gal-btn img{object-position:52% 46%}
+.gal-flowers .gal-grid .gal-card:nth-child(3) .gal-btn img{object-position:50% 40%}
+.gal-note{
+  margin-top:14px;font-family:'JetBrains Mono',monospace;
+  font-size:9.5px;letter-spacing:.12em;color:var(--ink-3);text-transform:uppercase;
+}
+@media (hover:hover){.gal-btn:hover img{transform:scale(1.035)}}
+
+/* lightbox */
+.lb{
+  position:fixed;inset:0;z-index:140;display:flex;align-items:center;justify-content:center;
+  background:rgba(9,12,9,.955);opacity:0;visibility:hidden;
+  transition:opacity .24s ease,visibility .24s;
+}
+.lb.open{opacity:1;visibility:visible}
+.lb-fig{
+  margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  max-width:min(1080px,100%);max-height:100%;min-height:0;
+  padding:calc(env(safe-area-inset-top) + 62px) 14px calc(env(safe-area-inset-bottom) + 26px);
+}
+.lb-fig img{
+  max-width:100%;max-height:calc(100vh - 200px);max-height:calc(100dvh - 200px);
+  object-fit:contain;border-radius:10px;box-shadow:0 22px 60px rgba(0,0,0,.6);
+}
+.lb-cap{color:#EFE9DA;text-align:center;font-size:12.5px;line-height:1.65;max-width:54ch}
+.lb-cap b{display:block;font-family:'Hahmlet',serif;font-weight:500;font-size:16.5px;letter-spacing:-.02em;margin-bottom:3px}
+.lb-cap small{display:block;margin-top:9px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.2em;color:rgba(239,233,218,.5)}
+.lb-close,.lb-nav{
+  position:absolute;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;
+  background:rgba(250,247,240,.14);color:#FBF8F1;
+  transition:background .2s,transform .15s;
+}
+.lb-close:active,.lb-nav:active{transform:scale(.94)}
+@media (hover:hover){.lb-close:hover,.lb-nav:hover{background:rgba(250,247,240,.26)}}
+.lb-close{top:calc(env(safe-area-inset-top) + 12px);right:14px}
+.lb-nav{top:50%;margin-top:-21px}
+.lb-prev{left:10px}
+.lb-next{right:10px}
+.lb svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html.lb-open,html.lb-open body{overflow:hidden}
+
+/* day */
+.timeline{
+  display:grid;counter-reset:t;
+  border-top:1px solid var(--rule-soft);
+}
+.timeline li{
+  display:grid;grid-template-columns:64px 1fr;gap:4px 16px;
+  padding:16px 0;border-bottom:1px solid var(--rule-soft);
+  position:relative;
+}
+.timeline .t{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  letter-spacing:.04em;color:var(--amber);padding-top:2px;
+}
+.timeline b{
+  font-family:'Hahmlet',serif;font-weight:500;font-size:17px;
+  letter-spacing:-.02em;
+}
+.timeline p{grid-column:2;font-size:12.5px;line-height:1.72;color:var(--ink-2)}
+
+/* around */
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:clamp(20px,4vw,28px)}
+.chip{
+  padding:9px 15px;border-radius:999px;
+  border:1px solid var(--rule);background:transparent;
+  font-size:12px;font-weight:600;color:var(--ink-2);letter-spacing:-.01em;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.chip.on{background:var(--forest);border-color:var(--forest);color:var(--btn-ink)}
+.places{display:grid;gap:10px}
+.place{
+  display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start;
+  padding:16px 16px 16px 15px;
+  border:1px solid var(--rule-soft);border-radius:16px;
+  background:var(--paper-2);
+  transition:border-color .25s,transform .25s,opacity .25s;
+}
+.place:hover{border-color:var(--rule)}
+.place[hidden]{display:none}
+.min{
+  display:grid;place-items:center;align-content:center;
+  width:56px;height:56px;border-radius:14px;
+  background:color-mix(in srgb,var(--forest) 7%,var(--paper-2));
+  border:1px solid var(--rule-soft);
+}
+.min b{
+  font-family:'Hahmlet',serif;font-size:20px;font-weight:500;
+  line-height:1;letter-spacing:-.03em;color:var(--ink);
+}
+.min small{
+  font-family:'JetBrains Mono',monospace;font-size:8px;
+  letter-spacing:.14em;color:var(--ink-3);margin-top:4px;text-transform:uppercase;
+}
+.place h3{font-size:14.5px;font-weight:700;letter-spacing:-.02em;line-height:1.4}
+.place p{font-size:12px;line-height:1.6;color:var(--ink-2);margin-top:3px}
+.place .tag{
+  display:inline-block;margin-top:7px;
+  font-family:'JetBrains Mono',monospace;font-size:8.5px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--amber);
+}
+.around-note{margin-top:14px;font-size:11.5px;color:var(--ink-3)}
+
+/* way */
+.way{display:grid;gap:clamp(20px,4vw,32px);align-items:center}
+.way-map{
+  position:relative;border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--rule-soft);background:var(--paper-3);
+  aspect-ratio:16/11;
+}
+.way-map svg{width:100%;height:100%}
+.way-map .pin{
+  position:absolute;left:50%;top:52%;transform:translate(-50%,-100%);
+  background:var(--forest);color:var(--btn-ink);
+  font-size:11px;font-weight:700;letter-spacing:-.01em;
+  padding:5px 11px;border-radius:999px;white-space:nowrap;
+  box-shadow:0 6px 16px rgba(0,0,0,.22);
+}
+.way-map .pin::after{
+  content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;
+  background:inherit;transform:translateX(-50%) rotate(45deg);
+}
+.addr{
+  font-family:'Hahmlet',serif;font-weight:500;
+  font-size:clamp(17px,4vw,20px);line-height:1.6;letter-spacing:-.025em;
+}
+.addr small{
+  display:block;font-family:'Pretendard',sans-serif;font-weight:500;
+  font-size:11.5px;color:var(--ink-3);margin-top:6px;letter-spacing:0;
+}
+.way-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btn-sm{padding:11px 16px;border-radius:11px;font-size:12.5px}
+.notes{display:grid;gap:8px;margin-top:18px}
+.note{
+  display:grid;grid-template-columns:18px 1fr;gap:10px;
+  padding:12px 14px;border-radius:12px;
+  border:1px dashed var(--rule);
+  font-size:12px;line-height:1.7;color:var(--ink-2);
+}
+.note svg{width:16px;height:16px;margin-top:2px;stroke:var(--ink-3);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.note b{color:var(--ink);font-weight:600}
+
+/* booking */
+.bk{
+  border:1px solid var(--rule-soft);border-radius:26px;
+  background:var(--paper-2);padding:clamp(20px,5vw,36px);
+  box-shadow:var(--shadow);
+}
+.bk-lede{
+  font-family:'Hahmlet',serif;font-size:clamp(15px,3.6vw,18px);
+  line-height:1.8;letter-spacing:-.02em;color:var(--ink-2);max-width:46ch;
+}
+.bk-form{display:grid;gap:14px;margin-top:clamp(20px,4vw,26px)}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:grid;gap:6px;min-width:0}
+.field > span{
+  font-family:'JetBrains Mono',monospace;font-size:9px;
+  letter-spacing:.16em;color:var(--ink-3);text-transform:uppercase;
+}
+.field input[type=date]{
+  width:100%;min-width:0;appearance:none;-webkit-appearance:none;
+  font-family:'Pretendard',sans-serif;font-size:13.5px;font-weight:600;
+  color:var(--ink);letter-spacing:-.01em;
+  background:var(--paper);border:1px solid var(--rule);border-radius:12px;
+  padding:12px 12px;min-height:46px;
+}
+.field input[type=date]::-webkit-calendar-picker-indicator{opacity:.5}
+.hint{
+  font-size:11.5px;color:var(--amber);line-height:1.6;margin-top:-2px;
+}
+.hint[hidden]{display:none}
+.row-label{
+  font-family:'JetBrains Mono',monospace;font-size:9px;
+  letter-spacing:.16em;color:var(--ink-3);text-transform:uppercase;
+  margin-bottom:7px;display:block;
+}
+.counters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.counter{
+  display:flex;align-items:center;gap:6px;
+  border:1px solid var(--rule);border-radius:12px;
+  background:var(--paper);padding:6px 6px 6px 11px;
+}
+.counter > em{font-style:normal;font-size:12px;font-weight:600;color:var(--ink-2);margin-right:auto}
+.counter button{
+  width:27px;height:27px;flex:0 0 auto;border-radius:8px;
+  border:1px solid var(--rule-soft);background:var(--paper-2);
+  display:grid;place-items:center;font-size:15px;line-height:1;color:var(--ink);
+}
+.counter button:active{background:var(--paper-3)}
+.counter b{min-width:16px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{
+  flex:1 1 auto;padding:11px 12px;border-radius:11px;
+  border:1px solid var(--rule);background:transparent;
+  font-size:12.5px;font-weight:600;color:var(--ink-2);letter-spacing:-.01em;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.seg button.on{background:var(--forest);border-color:var(--forest);color:var(--btn-ink)}
+.preview{
+  margin-top:clamp(20px,4vw,26px);
+  border:1px solid var(--rule-soft);border-radius:16px;
+  background:var(--paper);padding:16px 16px 14px;
+  position:relative;
+}
+.preview .pv-k{
+  display:block;font-family:'JetBrains Mono',monospace;
+  font-size:9px;letter-spacing:.16em;color:var(--ink-3);
+  text-transform:uppercase;margin-bottom:10px;
+}
+.preview pre{
+  margin:0;white-space:pre-wrap;word-break:break-word;
+  -webkit-user-select:text;user-select:text;
+  font-family:'Pretendard',sans-serif;font-size:13px;line-height:1.9;
+  color:var(--ink);letter-spacing:-.005em;
+}
+.bk-acts{display:grid;gap:8px;margin-top:14px}
+.bk-acts .btn{width:100%}
+.copy-note{font-size:11.5px;color:var(--ink-2);margin-top:2px}
+.sms-note{font-size:11px;line-height:1.7;color:var(--ink-3);margin-top:6px}
+.sms-note a{text-decoration:underline;text-underline-offset:2px}
+
+/* footer */
+.foot{
+  margin-top:clamp(56px,12vw,104px);
+  padding:clamp(30px,6vw,44px) 0 calc(28px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--rule-soft);
+  text-align:center;
+}
+.foot-brand{
+  font-family:'Hahmlet',serif;font-size:17px;font-weight:500;
+  letter-spacing:-.02em;
+}
+.foot p{font-size:11.5px;color:var(--ink-3);line-height:1.9;margin-top:6px}
+.foot a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule)}
+.foot .copy{
+  margin-top:18px;font-family:'JetBrains Mono',monospace;
+  font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);opacity:.75;
+}
+
+/* ============ player ============ */
+.player{
+  position:fixed;left:50%;transform:translateX(-50%);
+  bottom:calc(10px + env(safe-area-inset-bottom));
+  width:min(500px,calc(100% - 22px));
+  z-index:60;
+  background:var(--player-bg);
+  -webkit-backdrop-filter:blur(20px) saturate(1.25);
+  backdrop-filter:blur(20px) saturate(1.25);
+  border:1px solid color-mix(in srgb,var(--rule) 85%,transparent);
+  border-radius:20px;
+  box-shadow:0 16px 44px rgba(20,32,23,.20),0 2px 8px rgba(20,32,23,.07);
+  overflow:hidden;
+}
+.pl-bar{display:flex;align-items:center;gap:8px;padding:7px 7px 7px 13px}
+.pl-main{
+  flex:1;min-width:0;display:flex;align-items:center;gap:10px;
+  text-align:left;padding:3px 0;
+}
+.pl-eq{display:flex;align-items:flex-end;gap:2.5px;height:20px;width:18px;flex:0 0 auto;color:var(--forest)}
+.pl-eq i{display:block;width:3px;border-radius:2px;background:currentColor;height:30%;opacity:.5}
+.pl-eq i:nth-child(2){height:62%}
+.pl-eq i:nth-child(3){height:44%}
+.pl-eq i:nth-child(4){height:82%}
+.player.playing .pl-eq i{opacity:1;animation:eq .9s ease-in-out infinite alternate}
+.player.playing .pl-eq i:nth-child(2){animation-delay:.15s}
+.player.playing .pl-eq i:nth-child(3){animation-delay:.3s}
+.player.playing .pl-eq i:nth-child(4){animation-delay:.45s}
+@keyframes eq{from{height:22%}to{height:100%}}
+.pl-txt{min-width:0;display:block}
+.pl-txt b{
+  display:block;font-size:12.5px;font-weight:700;letter-spacing:-.02em;
+  line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.pl-txt small{
+  display:block;font-size:10px;color:var(--ink-3);line-height:1.35;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;
+}
+.pl-chev{width:15px;height:15px;flex:0 0 auto;color:var(--ink-3);transition:transform .3s}
+.pl-chev svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.player.open .pl-chev{transform:rotate(180deg)}
+.pl-play{
+  width:42px;height:42px;flex:0 0 auto;border-radius:50%;
+  background:var(--forest);color:var(--btn-ink);
+  display:grid;place-items:center;
+  box-shadow:0 5px 14px color-mix(in srgb,var(--forest) 28%,transparent);
+  transition:transform .14s;
+}
+.pl-play:active{transform:scale(.94)}
+.pl-play svg{width:17px;height:17px;fill:currentColor}
+.pl-play .i-pause{display:none}
+.pl-play.playing .i-play{display:none}
+.pl-play.playing .i-pause{display:block}
+
+.pl-body{
+  max-height:0;overflow-y:auto;overscroll-behavior:contain;
+  transition:max-height .34s cubic-bezier(.4,0,.2,1);
+}
+.player.open .pl-body{max-height:min(64vh,520px)}
+.pl-body-in{padding:2px 15px 16px}
+.pl-tracks{display:grid;gap:6px}
+.pl-track{
+  display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;
+  padding:10px 12px;border-radius:12px;text-align:left;
+  border:1px solid transparent;background:transparent;
+  transition:background .2s,border-color .2s;
+}
+.pl-track:hover{background:color-mix(in srgb,var(--forest) 5%,transparent)}
+.pl-track .n{
+  font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-3);
+}
+.pl-track b{display:block;font-size:12.5px;font-weight:700;letter-spacing:-.02em}
+.pl-track small{display:block;font-size:10px;color:var(--ink-3);margin-top:1px}
+.pl-track .bar{
+  width:3px;height:18px;border-radius:2px;background:var(--rule);
+}
+.pl-track.active{border-color:color-mix(in srgb,var(--forest) 30%,transparent);background:color-mix(in srgb,var(--forest) 7%,transparent)}
+.pl-track.active b{color:var(--forest)}
+.pl-track.active .bar{background:var(--forest)}
+.pl-seek{display:flex;align-items:center;gap:9px;margin-top:12px}
+.pl-seek span{
+  font-family:'JetBrains Mono',monospace;font-size:9.5px;
+  color:var(--ink-3);min-width:30px;
+}
+.pl-seek span:last-child{text-align:right}
+.pl-seek input{
+  -webkit-appearance:none;appearance:none;flex:1;height:20px;
+  background:transparent;margin:0;
+}
+.pl-seek input::-webkit-slider-runnable-track{
+  height:3px;border-radius:2px;
+  background:linear-gradient(90deg,var(--forest) var(--p,0%),var(--rule) var(--p,0%));
+}
+.pl-seek input::-moz-range-track{height:3px;border-radius:2px;background:var(--rule)}
+.pl-seek input::-moz-range-progress{height:3px;border-radius:2px;background:var(--forest)}
+.pl-seek input::-webkit-slider-thumb{
+  -webkit-appearance:none;width:12px;height:12px;border-radius:50%;
+  background:var(--forest);border:2px solid var(--paper-2);margin-top:-4.5px;
+  box-shadow:0 1px 4px rgba(0,0,0,.25);
+}
+.pl-seek input::-moz-range-thumb{
+  width:12px;height:12px;border:2px solid var(--paper-2);border-radius:50%;background:var(--forest);
+}
+.pl-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.pl-note{font-size:9.5px;color:var(--ink-3);line-height:1.5}
+.ly-btn{
+  flex:0 0 auto;padding:5px 11px;border-radius:999px;
+  border:1px solid var(--rule);background:var(--paper-2);
+  font-size:10.5px;font-weight:700;color:var(--ink-2);
+}
+.ly-btn[aria-expanded="true"]{background:var(--forest);border-color:var(--forest);color:var(--btn-ink)}
+.lyrics{
+  margin-top:10px;padding:13px 14px;
+  background:color-mix(in srgb,var(--paper-3) 60%,transparent);
+  border:1px solid var(--rule-soft);border-radius:12px;
+  max-height:30vh;overflow-y:auto;
+  font-size:11.5px;line-height:1.95;color:var(--ink-2);
+}
+.lyrics .st{margin-bottom:11px}
+.lyrics .st:last-child{margin-bottom:0}
+.lyrics .sh{
+  font-family:'JetBrains Mono',monospace;font-size:8.5px;
+  letter-spacing:.16em;color:var(--amber);margin-bottom:3px;
+}
+.lyrics .ln{display:block;white-space:pre-wrap}
+
+/* ============ narrow phones ============ */
+@media (max-width:379px){
+  .dates{grid-template-columns:1fr}
+  .counters{grid-template-columns:1fr}
+}
+
+/* ============ wide ============ */
+@media (min-width:600px){
+  .rooms{grid-template-columns:1fr 1fr}
+  .room-media{grid-template-columns:1.62fr 1fr}
+  .room-shot{display:grid}
+  .room-shot-sub .gal-btn{aspect-ratio:auto;height:100%}
+  .bk-acts{grid-template-columns:1.2fr 1fr 1fr}
+}
+@media (min-width:820px){
+  .nav{display:flex}
+  .tel-btn{display:none}
+  .cover-photo img{height:min(58vh,560px)}
+  .cover-in{padding-bottom:60px}
+  .cover h1{font-size:clamp(60px,6.8vw,96px)}
+  .cover-lede{font-size:20px}
+  .stay-grid{grid-template-columns:1.25fr .75fr;gap:56px;align-items:start}
+  .spaces{grid-template-columns:repeat(3,1fr);gap:26px}
+  .gal-card{width:248px}
+  .gal-strip{gap:14px;margin-inline:0;padding-inline:0}
+  .gal-grid{gap:16px}
+  .gal-flowers .gal-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .timeline{grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--rule-soft)}
+  .timeline li{
+    display:block;padding:20px 20px 24px 0;border-bottom:0;
+    border-right:1px solid var(--rule-soft);
+  }
+  .timeline li:last-child{border-right:0;padding-right:0}
+  .timeline li + li{padding-left:20px}
+  .timeline .t{display:block;margin-bottom:10px}
+  .timeline b{display:block;font-size:19px}
+  .timeline p{margin-top:4px}
+  .places{grid-template-columns:1fr 1fr;gap:12px}
+  .way{grid-template-columns:1fr 1fr;gap:40px}
+  .bk{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;align-items:start;padding:36px}
+  .bk .bk-lede{grid-column:1 / -1;max-width:none;margin-bottom:24px}
+  .bk-form{margin-top:0}
+  .preview{margin-top:0}
+  .bk-acts{grid-column:1 / -1;margin-top:16px;max-width:560px}
+  .copy-note,.sms-note{grid-column:1 / -1}
+  .sec{padding-top:104px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="brand" href="#top" aria-label="농부의아침펜션 처음으로">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 11.2 12 5l8 6.2"/><path d="M6 10v8.5h12V10"/><path d="M10 18.5v-4.2h4v4.2"/>
+      </svg>
+    </span>
+    <span class="brand-txt">
+      <b>농부의아침</b>
+      <small>GANGHWA · HWADO</small>
+    </span>
+  </a>
+  <nav class="nav" aria-label="페이지 바로가기">
+    <a href="#stay">머무는 방식</a>
+    <a href="#around">주변</a>
+    <a href="#way">오시는 길</a>
+    <a href="#booking">예약</a>
+  </nav>
+  <button class="mood" id="moodBtn" type="button" aria-pressed="false" aria-label="밤 무드로 바꾸기">
+    <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+    <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>
+    <span id="moodLabel">밤 무드</span>
+  </button>
+  <a class="tel-btn" href="tel:01042770381" aria-label="010-4277-0381로 전화 걸기">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 5 5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"/></svg>
+  </a>
+</header>
+
+<main>
+  <!-- ================= cover ================= -->
+  <section class="cover" aria-label="농부의아침펜션 소개">
+    <figure class="cover-photo">
+      <img class="shot-day" src="photo-hero.jpg" width="1200" height="816"
+           alt="파란 하늘 아래 마니산을 배경으로 선 농부의아침펜션 외관. 잔디마당의 노란 파라솔과 주황빛 그네가 보인다."
+           fetchpriority="high" decoding="async">
+      <img class="shot-night" src="photo-hero-night.jpg" width="1200" height="675"
+           alt="마니산 능선을 뒤로 깊은 남색 밤하늘 아래 따뜻한 조명이 켜진 농부의아침펜션과 수영장 데크의 밤 풍경" decoding="async">
+      <p class="cover-stamp">마당에서 · PHOTO</p>
+    </figure>
+
+    <div class="cover-in">
+      <p class="eyebrow"><i></i>인천 강화 · 화도면 해안남로 1874</p>
+      <h1 class="sr-only">농부의 아침</h1>
+      <div class="cover-logo">
+        <img class="logo-day" src="logo-day.png" width="900" height="405" alt="농부의 아침 GANGHWA STAY 로고" decoding="async">
+        <img class="logo-night" src="logo-night.png" width="900" height="405" alt="농부의 아침 GANGHWA STAY 로고" decoding="async">
+      </div>
+      <p class="cover-lede">바다와 마니산 사이,<br>하루가 천천히 시작되는 곳.</p>
+
+      <dl class="cover-meta">
+        <div><dt>객실</dt><dd>4실 · 커플 3실 + 가족 1실</dd></div>
+        <div><dt>공간</dt><dd>정원 · 개별 바베큐 · 실외 수영장</dd></div>
+      </dl>
+
+      <div class="cover-acts">
+        <a class="btn btn-solid" href="#booking">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.2" width="17" height="15" rx="2.4"/><path d="M3.5 9.6h17M8.4 3.4v3.4M15.6 3.4v3.4"/></svg>
+          예약 문의하기
+        </a>
+        <a class="btn btn-line" href="#around">주변 둘러보기</a>
+      </div>
+
+      <p class="cover-hint">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6.5l10-2V16"/><circle cx="6.6" cy="18" r="2.4"/><circle cx="16.6" cy="16" r="2.4"/></svg>
+        화면 아래 작은 플레이어에서 힐링송이 흘러나와요
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= 01 stay ================= -->
+  <section class="sec" id="stay">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="idx">01</span>
+        <h2>머무는 방식</h2>
+        <span class="sec-note">Rooms &amp; Stay</span>
+      </div>
+
+      <div class="stay-grid">
+        <div class="statement">
+          <p>도시의 소음을 뒤로하고 <strong>해안남로</strong>를 따라 들어서면, 포근한 바람이 먼저 쉬어가는 마당이 있습니다.</p>
+          <p>마당의 꽃과 다육이를 직접 가꾸는 펜션지기가 사계절 정원을 돌보며 손님을 맞습니다.</p>
+          <p>동막해변까지 차로 7분, 마니산 자락까지 13분. 강화도의 조용한 아침을 드립니다.</p>
+          <p class="sign">— 농부의아침펜션</p>
+        </div>
+
+        <dl class="spec">
+          <div><dt>객실</dt><dd>밤의풍경 · 들꽃향기 · 아침고요 · 하늘지기<small>커플 3실 + 가족 1실 · 전 객실 스마트 TV · 개별 Wi-Fi</small></dd></div>
+          <div><dt>공간</dt><dd>정원 · 개별 바베큐 · 실외 수영장<small>수영장은 6월 15일~10월 둘째 주, 오후 8시까지</small></dd></div>
+          <div><dt>요금</dt><dd>밤의풍경 130,000원~<small>2인 기준 · 날짜에 따라 다름</small></dd></div>
+          <div><dt>입·퇴실</dt><dd>체크인 15:00 / 체크아웃 11:00</dd></div>
+          <div><dt>위치</dt><dd>강화군 화도면 해안남로 1874</dd></div>
+          <div><dt>문의</dt><dd><a href="tel:01042770381">010-4277-0381</a><small>전화 · 문자 모두 환영해요</small></dd></div>
+        </dl>
+      </div>
+
+      <div class="rooms">
+        <article class="room">
+          <div class="room-media">
+            <figure class="room-shot">
+              <button class="gal-btn" type="button" data-gal aria-label="밤의풍경 객실 사진 크게 보기">
+                <img src="room-bam-1.jpg" width="1000" height="625" loading="lazy" decoding="async"
+                     alt="원목 벽과 캐노피를 드리운 퀸 침대가 있는 밤의풍경 객실">
+              </button>
+              <figcaption class="vh"><b>밤의풍경</b> 원목 벽과 캐노피 침대. 퀸 침대 1개, 기준 2인.</figcaption>
+            </figure>
+            <figure class="room-shot room-shot-sub">
+              <button class="gal-btn" type="button" data-gal aria-label="밤의풍경 창가 사진 크게 보기">
+                <img src="room-bam-2.jpg" width="1000" height="625" loading="lazy" decoding="async"
+                     alt="큰 창가 테이블과 의자, 퀸 침대가 함께 보이는 밤의풍경 객실">
+              </button>
+              <figcaption class="vh"><b>밤의풍경</b> 창가 테이블과 침대.</figcaption>
+            </figure>
+          </div>
+          <div class="room-body">
+            <div class="room-top">
+              <span class="room-k">Room 01</span>
+              <h3>밤의풍경</h3>
+              <span class="room-price">130,000<small>원~</small></span>
+            </div>
+            <dl class="room-facts">
+              <dt>인원</dt><dd>기준 2인 · 최대 2인</dd>
+              <dt>침구</dt><dd>퀸 침대 1개</dd>
+              <dt>Wi-Fi</dt><dd>SK_WiFiGIGA4C8C (_5G) · 암호 1910051223</dd>
+            </dl>
+            <p>원목 벽과 캐노피 침대가 있는 2인 전용실. 둘만의 밤에 맞춘 가장 아늑한 방입니다.</p>
+          </div>
+        </article>
+
+        <article class="room">
+          <div class="room-media">
+            <figure class="room-shot">
+              <button class="gal-btn" type="button" data-gal aria-label="들꽃향기 객실 사진 크게 보기">
+                <img src="room-deul-1.jpg" width="1000" height="625" loading="lazy" decoding="async"
+                     alt="꽃무늬 벽지와 흰 침대, 옆방으로 이어지는 문이 보이는 들꽃향기 객실">
+              </button>
+              <figcaption class="vh"><b>들꽃향기</b> 꽃무늬 벽지와 흰 침대. 기준 2인, 최대 4인.</figcaption>
+            </figure>
+            <figure class="room-shot room-shot-sub">
+              <button class="gal-btn" type="button" data-gal aria-label="들꽃향기 창가 사진 크게 보기">
+                <img src="room-deul-2.jpg" width="1000" height="625" loading="lazy" decoding="async"
+                     alt="큰 창과 커튼, 살구빛 침대가 있는 들꽃향기 객실">
+              </button>
+              <figcaption class="vh"><b>들꽃향기</b> 큰 창과 침대.</figcaption>
+            </figure>
+          </div>
+          <div class="room-body">
+            <div class="room-top">
+              <span class="room-k">Room 02</span>
+              <h3>들꽃향기</h3>
+              <span class="room-price">150,000<small>원~</small></span>
+            </div>
+            <dl class="room-facts">
+              <dt>인원</dt><dd>기준 2인 · 최대 4인</dd>
+              <dt>침구</dt><dd>퀸 침대 1개</dd>
+              <dt>Wi-Fi</dt><dd>SK_WiFiGIGA8574 (_5G) · 암호 1910038481</dd>
+            </dl>
+            <p>꽃무늬 벽지와 창가 자리가 있는 방. 둘이서도, 아이 둘과 함께도 넉넉합니다.</p>
+          </div>
+        </article>
+
+        <article class="room">
+          <div class="room-media">
+            <figure class="room-shot">
+              <button class="gal-btn" type="button" data-gal aria-label="아침고요 객실 사진 크게 보기">
+                <img src="room-achim-1.jpg" width="1000" height="625" loading="lazy" decoding="async"
+                     alt="연분홍 꽃무늬 벽지와 흰 침대, 화장대가 있는 아침고요 객실">
+              </button>
+              <figcaption class="vh"><b>아침고요</b> 흰 침대와 화장대. 기준 2인, 최대 4인.</figcaption>
+            </figure>
+            <figure class="room-shot room-shot-sub">
+              <button class="gal-btn" type="button" data-gal aria-label="아침고요 창가 사진 크게 보기">
+                <img src="room-achim-2.jpg" width="1000" height="625" loading="lazy" decoding="async"
+                     alt="아침 빛이 드는 큰 창과 침대가 보이는 아침고요 객실">
+              </button>
+              <figcaption class="vh"><b>아침고요</b> 아침 빛이 드는 큰 창.</figcaption>
+            </figure>
+          </div>
+          <div class="room-body">
+            <div class="room-top">
+              <span class="room-k">Room 03</span>
+              <h3>아침고요</h3>
+              <span class="room-price">150,000<small>원~</small></span>
+            </div>
+            <dl class="room-facts">
+              <dt>인원</dt><dd>기준 2인 · 최대 4인</dd>
+              <dt>침구</dt><dd>퀸 침대 1개</dd>
+              <dt>Wi-Fi</dt><dd>SK_WiFiGIGAF8C0 (_5G) · 암호 1907076537</dd>
+            </dl>
+            <p>큰 창으로 아침 빛이 가장 먼저 들어오는 방. 아이와 함께한 손님이 많았던 가족 인기실입니다.</p>
+          </div>
+        </article>
+
+        <article class="room">
+          <div class="room-media">
+            <figure class="room-shot">
+              <button class="gal-btn" type="button" data-gal aria-label="하늘지기 객실 사진 크게 보기">
+                <img src="room-haneul-1.jpg" width="1000" height="625" loading="lazy" decoding="async"
+                     alt="긴 원목 테이블과 식탁, 큰 창이 있는 하늘지기 가족실">
+              </button>
+              <figcaption class="vh"><b>하늘지기</b> 넓은 마루와 긴 테이블. 요·이불 4개, 기준 4인.</figcaption>
+            </figure>
+            <figure class="room-shot room-shot-sub">
+              <button class="gal-btn" type="button" data-gal aria-label="하늘지기 전용 데크 사진 크게 보기">
+                <img src="room-haneul-2.jpg" width="1000" height="625" loading="lazy" decoding="async"
+                     alt="빨간 파라솔과 테이블이 놓인 오른쪽 데크와 마당이 내려다보이는 풍경">
+              </button>
+              <figcaption class="vh"><b>하늘지기</b> 방 앞 전용 데크.</figcaption>
+            </figure>
+          </div>
+          <div class="room-body">
+            <div class="room-top">
+              <span class="room-k">Room 04</span>
+              <h3>하늘지기</h3>
+              <span class="room-price">170,000<small>원~</small></span>
+            </div>
+            <dl class="room-facts">
+              <dt>인원</dt><dd>기준 4인 · 최대 4인</dd>
+              <dt>침구</dt><dd>요·이불 4개</dd>
+              <dt>Wi-Fi</dt><dd>SK_WiFiGIGA67A0 (_5G) · 암호 1910003804</dd>
+            </dl>
+            <p>넓은 마루에 긴 테이블과 주방을 갖춘 가족실. 네 명이 한 실에서 편하게 머뭅니다.</p>
+          </div>
+        </article>
+      </div>
+      <p class="fine"><b>요금 안내</b> — 위 요금은 2인 기준, 2026년 12월 12일 야놀자 조회 기준이에요. 날짜와 인원에 따라 달라지니 예약 문의 때 바로 안내해 드립니다. 사진은 객실 실제 내부입니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 02 spaces ================= -->
+  <section class="sec" id="spaces">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="idx">02</span>
+        <h2>세 가지 공간</h2>
+        <span class="sec-note">Garden · Barbecue · Pool</span>
+      </div>
+
+      <div class="spaces">
+        <article class="space">
+          <div class="space-art" aria-hidden="true">
+            <svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice">
+              <rect width="320" height="220" style="fill:var(--paper-3)"/>
+              <circle cx="248" cy="58" r="26" style="fill:var(--art-sun)" opacity=".55"/>
+              <path d="M0 172c60-18 120-6 180-14 52-7 96 6 140-4v66H0Z" style="fill:var(--art-mid)" opacity=".35"/>
+              <g style="stroke:var(--art-grass)" fill="none" stroke-width="1.8" stroke-linecap="round" opacity=".8">
+                <path d="M48 178c2-14 8-22 10-32M62 180c2-12 6-18 4-26M76 182c4-12 10-18 14-24"/>
+                <path d="M252 180c-2-12-6-18-4-26M266 182c-4-12-10-18-14-24M240 178c-2-10-6-16-10-22"/>
+              </g>
+              <g style="stroke:var(--art-roof)" fill="none" stroke-width="2.4" stroke-linecap="round">
+                <path d="M148 176c-2-18 2-34 0-46"/>
+                <path d="M148 142c-12-6-18-16-20-26M148 136c12-4 18-14 20-24"/>
+              </g>
+              <g style="fill:var(--art-grass)" opacity=".85">
+                <circle cx="128" cy="112" r="17"/><circle cx="150" cy="98" r="20"/><circle cx="170" cy="114" r="16"/>
+              </g>
+              <g stroke="var(--art-house)" stroke-width="1.4" opacity=".35">
+                <path d="M0 196h320"/>
+              </g>
+              <g style="fill:var(--amber)" opacity=".65">
+                <circle cx="196" cy="182" r="3"/><circle cx="212" cy="188" r="2.4"/><circle cx="108" cy="186" r="2.6"/>
+              </g>
+            </svg>
+          </div>
+          <div class="space-body"><h3>정원</h3><span>Garden</span></div>
+          <p>계절마다 표정이 바뀌는 마당. 아침 산책과 저녁 바람이 머무는 자리입니다.</p>
+        </article>
+
+        <article class="space">
+          <div class="space-art" aria-hidden="true">
+            <svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice">
+              <rect width="320" height="220" style="fill:var(--paper-3)"/>
+              <path d="M0 178h320" stroke="var(--art-house)" stroke-width="1.4" opacity=".35"/>
+              <g style="fill:var(--art-near)" opacity=".5">
+                <rect x="0" y="186" width="320" height="34"/>
+              </g>
+              <!-- grill -->
+              <g style="fill:var(--art-roof)" opacity=".9">
+                <rect x="110" y="96" width="100" height="46" rx="8"/>
+              </g>
+              <g style="fill:var(--art-house)" opacity=".9">
+                <rect x="104" y="90" width="112" height="12" rx="6"/>
+              </g>
+              <g stroke="var(--art-roof)" stroke-width="2.6" stroke-linecap="round" fill="none">
+                <path d="M126 142v34M194 142v34"/>
+              </g>
+              <g stroke="var(--art-window)" stroke-width="1.8" stroke-linecap="round" opacity=".85">
+                <path d="M128 118h64M128 126h64"/>
+              </g>
+              <!-- smoke -->
+              <g stroke="var(--ink-3)" stroke-width="1.6" fill="none" opacity=".4" stroke-linecap="round">
+                <path d="M146 78c-8-12 8-16 2-28M172 74c-7-12 7-16 2-26M198 78c-6-10 6-14 2-24"/>
+              </g>
+              <!-- table -->
+              <g stroke="var(--art-roof)" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".8">
+                <path d="M40 152h70M48 152v30M102 152v30"/>
+              </g>
+              <g style="fill:var(--amber)" opacity=".7">
+                <circle cx="60" cy="146" r="3.4"/><circle cx="76" cy="148" r="2.6"/><circle cx="92" cy="146" r="3"/>
+              </g>
+              <g stroke="var(--art-grass)" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".7">
+                <path d="M268 180c2-10 6-16 8-22M280 182c2-9 6-14 4-20"/>
+              </g>
+            </svg>
+          </div>
+          <div class="space-body"><h3>개별 바베큐</h3><span>Barbecue</span></div>
+          <p>객실별로 따로 쓰는 바베큐 자리. 숯+그릴 2인 기준 20,000원 · 4인 기준 30,000원입니다.</p>
+        </article>
+
+        <article class="space">
+          <div class="space-art" aria-hidden="true">
+            <svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice">
+              <rect width="320" height="220" style="fill:var(--paper-3)"/>
+              <g style="fill:var(--art-sea)" opacity=".45">
+                <rect x="34" y="82" width="252" height="96" rx="10"/>
+              </g>
+              <g stroke="var(--art-house)" stroke-width="2" fill="none" opacity=".55">
+                <rect x="34" y="82" width="252" height="96" rx="10"/>
+              </g>
+              <g stroke="var(--paper)" stroke-width="1.8" stroke-linecap="round" opacity=".65" fill="none">
+                <path d="M58 110c14-6 26 6 40 0s26 6 40 0 26 6 40 0 26 6 40 0"/>
+                <path d="M58 132c14-6 26 6 40 0s26 6 40 0 26 6 40 0 26 6 40 0"/>
+                <path d="M58 154c14-6 26 6 40 0s26 6 40 0 26 6 40 0 26 6 40 0"/>
+              </g>
+              <g stroke="var(--art-house)" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".7">
+                <path d="M250 82V58a8 8 0 0 1 16 0v24M266 82V58"/>
+                <path d="M256 64h8M256 72h8"/>
+              </g>
+              <g style="fill:var(--art-sun)" opacity=".5">
+                <circle cx="86" cy="52" r="16"/>
+              </g>
+            </svg>
+          </div>
+          <div class="space-body"><h3>실외 수영장</h3><span>Pool · 6.15–10월 둘째 주</span></div>
+          <p>깨끗하고 시원한 지하수를 채운 실외 수영장. 6월 15일부터 10월 둘째 주까지, 오후 8시까지 운영합니다.</p>
+        </article>
+      </div>
+
+      <!-- real photos -->
+      <div class="gallery" id="garden-photos">
+        <div class="gal-head">
+          <span class="gal-k">Photos · 마당에서</span>
+          <h3>사진으로 먼저 둘러보기</h3>
+          <p>펜션의 마당과 수영장, 정원에서 직접 찍은 사진입니다. 객실 내부 사진은 위 ‘머무는 방식’에서 방마다 볼 수 있어요.</p>
+        </div>
+
+        <figure class="gal-feature">
+          <button class="gal-btn" type="button" data-gal aria-label="사진 크게 보기 — 넓은 잔디마당과 마니산">
+            <img src="photo-garden.jpg" width="1079" height="677" loading="lazy" decoding="async"
+                 alt="파란 하늘 아래 넓게 펼쳐진 잔디마당과 그 끝의 펜션 채, 뒤로 마니산 능선">
+          </button>
+          <figcaption><b>넓은 잔디마당</b> 마니산 자락이 마당 끝에서 시작됩니다.</figcaption>
+        </figure>
+
+        <div class="gal-strip" role="list" aria-label="정원·수영장·데크 사진">
+          <figure class="gal-card" role="listitem">
+            <button class="gal-btn" type="button" data-gal aria-label="사진 크게 보기 — 수영장">
+              <img src="photo-pool.jpg" width="800" height="502" loading="lazy" decoding="async"
+                   alt="파란 물이 가득 찬 수영장과 원목 데크, 뒤로 한옥 정자와 마니산">
+            </button>
+            <figcaption><b>수영장</b> 마니산을 마주한 물빛과 원목 데크.</figcaption>
+          </figure>
+          <figure class="gal-card" role="listitem">
+            <button class="gal-btn" type="button" data-gal aria-label="사진 크게 보기 — 원목 데크 길">
+              <img src="photo-bridge.jpg" width="700" height="439" loading="lazy" decoding="async"
+                   alt="초록 수풀 사이로 펜션까지 이어지는 원목 데크 길">
+            </button>
+            <figcaption><b>원목 데크 길</b> 초록 사이로 펜션까지 이어지는 길.</figcaption>
+          </figure>
+          <figure class="gal-card" role="listitem">
+            <button class="gal-btn" type="button" data-gal aria-label="사진 크게 보기 — 가을의 마당">
+              <img src="photo-autumn.jpg" width="622" height="622" loading="lazy" decoding="async"
+                   alt="단풍 든 마니산을 배경으로 주황빛 그네와 펜션 외관">
+            </button>
+            <figcaption><b>가을의 마당</b> 단풍 든 마니산 아래 주황 그네.</figcaption>
+          </figure>
+          <figure class="gal-card" role="listitem">
+            <button class="gal-btn" type="button" data-gal aria-label="사진 크게 보기 — 수국">
+              <img src="photo-hydrangea.jpg" width="467" height="585" loading="lazy" decoding="async"
+                   alt="흰 꽃과 분홍으로 피어난 수국 꽃송이와 뒤로 보이는 잔디마당">
+            </button>
+            <figcaption><b>수국</b> 여름 마당을 채우는 분홍 수국.</figcaption>
+          </figure>
+          <figure class="gal-card" role="listitem">
+            <button class="gal-btn" type="button" data-gal aria-label="사진 크게 보기 — 안개 내린 아침">
+              <img src="photo-morning.jpg" width="800" height="544" loading="lazy" decoding="async"
+                   alt="안개가 내려앉은 마니산 자락과 조용히 쌓인 펜션, 정원의 화분들">
+            </button>
+            <figcaption><b>안개 내린 아침</b> 6월 이른 아침, 마니산 자락.</figcaption>
+          </figure>
+          <figure class="gal-card" role="listitem">
+            <button class="gal-btn" type="button" data-gal aria-label="사진 크게 보기 — 현관 데크">
+              <img src="photo-deck.jpg" width="700" height="933" loading="lazy" decoding="async"
+                   alt="돌계단을 올라 만나는 나무 현관 데크와 양쪽의 초록">
+            </button>
+            <figcaption><b>현관 데크</b> 돌계단을 올라 만나는 나무 현관.</figcaption>
+          </figure>
+          <figure class="gal-card" role="listitem">
+            <button class="gal-btn" type="button" data-gal aria-label="사진 크게 보기 — 화분 정원">
+              <img src="photo-pots.jpg" width="800" height="680" loading="lazy" decoding="async"
+                   alt="나무 선반에 하나하나 줄맞춰 놓은 화분들">
+            </button>
+            <figcaption><b>화분 정원</b> 하나하나 가꾼 화분이 늘어선 선반.</figcaption>
+          </figure>
+        </div>
+        <p class="gal-note">사진을 누르면 크게 볼 수 있습니다 · 마당 · 수영장 · 데크 · 밤 · 꽃</p>
+
+        <div class="gallery gal-night" id="night-photos">
+          <div class="gal-head">
+            <span class="gal-k">Night · 밤의 마당</span>
+            <h3>해가 진 뒤의 마당</h3>
+            <p>조명이 하나씩 켜지면 수영장 물빛 위로 마니산 능선이 겹쳐집니다. 저녁 식사 뒤 마당을 한 바퀴 도는 시간이 이 펜션의 또 다른 얼굴이에요.</p>
+          </div>
+          <div class="gal-grid" role="list" aria-label="마당 야경 사진">
+            <figure class="gal-card" role="listitem">
+              <button class="gal-btn" type="button" data-gal aria-label="사진 크게 보기 — 수영장 야경">
+                <img src="photo-night-pool.jpg" width="1100" height="619" loading="lazy" decoding="async"
+                     alt="불빛이 켜진 펜션 채와 마니산 실루엣을 담은 수영장과 원목 데크의 밤 풍경">
+              </button>
+              <figcaption><b>수영장 야경</b> 물 위로 번지는 조명.</figcaption>
+            </figure>
+            <figure class="gal-card" role="listitem">
+              <button class="gal-btn" type="button" data-gal aria-label="사진 크게 보기 — 한옥 처마 아래 밤">
+                <img src="photo-night-hanok.jpg" width="1100" height="619" loading="lazy" decoding="async"
+                     alt="한옥 처마 끝에 조명이 걸린 채 수영장과 마니산 능선을 바라보는 밤 정원">
+              </button>
+              <figcaption><b>한옥 처마 아래</b> 처마 끝 조명과 수영장.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="gallery gal-flowers" id="flower-photos">
+          <div class="gal-head">
+            <span class="gal-k">Garden · 정원의 꽃</span>
+            <h3>계절마다 피는 꽃</h3>
+            <p>마당 한쪽 화단과 화분에서 계절마다 얼굴을 바꾸는 꽃들. 펜션지기가 직접 가꾸는 정원의 사계절을 담았습니다.</p>
+          </div>
+          <div class="gal-grid" role="list" aria-label="정원 꽃 사진">
+            <figure class="gal-card" role="listitem">
+              <button class="gal-btn" type="button" data-gal aria-label="사진 크게 보기 — 분홍 꽃">
+                <img src="photo-flower-pink.jpg" width="1000" height="670" loading="lazy" decoding="async"
+                     alt="햇살 아래 가지에 피어난 연분홍 꽃 한 송이와 봉오리">
+              </button>
+              <figcaption><b>분홍 꽃</b> 봄날 가지에 피어난 꽃.</figcaption>
+            </figure>
+            <figure class="gal-card" role="listitem">
+              <button class="gal-btn" type="button" data-gal aria-label="사진 크게 보기 — 범부채">
+                <img src="photo-flower-beombuche.jpg" width="1000" height="562" loading="lazy" decoding="async"
+                     alt="붉은 점무늬가 있는 범부채 꽃과 노란 꽃술, 뒤로 초록 잎">
+              </button>
+              <figcaption><b>범부채</b> 여름 정원을 붉게 물들입니다.</figcaption>
+            </figure>
+            <figure class="gal-card" role="listitem">
+              <button class="gal-btn" type="button" data-gal aria-label="사진 크게 보기 — 다육이 꽃">
+                <img src="photo-succulent-yellow.jpg" width="820" height="1098" loading="lazy" decoding="async"
+                     alt="옹기 화분에 가득한 다육이 사이로 피어난 노란 꽃">
+              </button>
+              <figcaption><b>다육이 꽃</b> 화분 하나에서 피어난 노란 꽃.</figcaption>
+            </figure>
+            <figure class="gal-card" role="listitem">
+              <button class="gal-btn" type="button" data-gal aria-label="사진 크게 보기 — 덩굴">
+                <img src="photo-ivy-wall.jpg" width="1000" height="562" loading="lazy" decoding="async"
+                     alt="처마를 타고 오른 초록 덩굴과 그 너머 마당의 파라솔">
+              </button>
+              <figcaption><b>덩굴</b> 여름마다 더 짙어지는 초록.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 03 day ================= -->
+  <section class="sec" id="day">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="idx">03</span>
+        <h2>하루의 흐름</h2>
+        <span class="sec-note">A Day Here</span>
+      </div>
+
+      <ol class="timeline">
+        <li>
+          <span class="t">06:30</span>
+          <b>아침</b>
+          <p>마당에 내려앉는 안개, 아직 식지 않은 커피 한 잔.</p>
+        </li>
+        <li>
+          <span class="t">11:00</span>
+          <b>낮</b>
+          <p>동막해변 산책, 아니면 수영장에서 (6.15~10월 둘째 주).</p>
+        </li>
+        <li>
+          <span class="t">18:30</span>
+          <b>저녁</b>
+          <p>숯불 위에서 천천히 익어가는 저녁.</p>
+        </li>
+        <li>
+          <span class="t">22:00</span>
+          <b>밤</b>
+          <p>마니산 위로 쏟아지는 별, 조용한 음악 한 곡.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= 04 around ================= -->
+  <section class="sec" id="around">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="idx">04</span>
+        <h2>주변 나들이</h2>
+        <span class="sec-note">Around Ganghwa</span>
+      </div>
+
+      <div class="chips" role="group" aria-label="주변 코스 분류">
+        <button class="chip on" type="button" data-cat="all" aria-pressed="true">전체</button>
+        <button class="chip" type="button" data-cat="spot" aria-pressed="false">명소</button>
+        <button class="chip" type="button" data-cat="food" aria-pressed="false">맛집</button>
+        <button class="chip" type="button" data-cat="cafe" aria-pressed="false">카페</button>
+      </div>
+
+      <div class="places" id="places">
+        <article class="place" data-cat="spot">
+          <div class="min"><b>7</b><small>min</small></div>
+          <div>
+            <h3>동막해변</h3>
+            <p>붉은 노을로 알려진 강화의 바다.</p>
+            <span class="tag">바다 · 노을</span>
+          </div>
+        </article>
+        <article class="place" data-cat="spot">
+          <div class="min"><b>13</b><small>min</small></div>
+          <div>
+            <h3>마니산 · 함허동천</h3>
+            <p>참성단이 있는 마니산과 계곡 산책로.</p>
+            <span class="tag">산 · 계곡</span>
+          </div>
+        </article>
+        <article class="place" data-cat="spot">
+          <div class="min"><b>24</b><small>min</small></div>
+          <div>
+            <h3>강화루지</h3>
+            <p>바다를 내려다보며 달리는 루지 코스.</p>
+            <span class="tag">액티비티</span>
+          </div>
+        </article>
+        <article class="place" data-cat="spot">
+          <div class="min"><b>45</b><small>min</small></div>
+          <div>
+            <h3>석모도 미네랄온천 · 보문사</h3>
+            <p>바다를 마주한 온천과 사찰.</p>
+            <span class="tag">온천 · 사찰</span>
+          </div>
+        </article>
+
+        <article class="place" data-cat="food">
+          <div class="min"><b>1</b><small>min</small></div>
+          <div>
+            <h3>토가 두부전문점</h3>
+            <p>두부 요리 전문점.</p>
+            <span class="tag">두부</span>
+          </div>
+        </article>
+        <article class="place" data-cat="food">
+          <div class="min"><b>3</b><small>min</small></div>
+          <div>
+            <h3>하얀꽃메밀</h3>
+            <p>메밀국수 한 그릇.</p>
+            <span class="tag">메밀 · 한식</span>
+          </div>
+        </article>
+        <article class="place" data-cat="food">
+          <div class="min"><b>8</b><small>min</small></div>
+          <div>
+            <h3>분오어판장 여진호</h3>
+            <p>회와 조개구이.</p>
+            <span class="tag">회 · 조개구이</span>
+          </div>
+        </article>
+
+        <article class="place" data-cat="cafe">
+          <div class="min"><b>11</b><small>min</small></div>
+          <div>
+            <h3>카페 트라몬토</h3>
+            <p>디저트 카페.</p>
+            <span class="tag">카페 · 디저트</span>
+          </div>
+        </article>
+      </div>
+      <p class="around-note">펜션에서 차로 다녀오는 거리입니다. 운영 시간은 계절에 따라 달라질 수 있어요.</p>
+    </div>
+  </section>
+
+  <!-- ================= 05 way ================= -->
+  <section class="sec" id="way">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="idx">05</span>
+        <h2>오시는 길</h2>
+        <span class="sec-note">Directions</span>
+      </div>
+
+      <div class="way">
+        <div class="way-map">
+          <svg viewBox="0 0 400 275" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="275" style="fill:var(--paper-3)"/>
+            <!-- sea -->
+            <path d="M0 208c70-10 120 8 190-2 74-11 140 6 210-4v73H0Z" style="fill:var(--art-sea)" opacity=".38"/>
+            <g stroke="var(--paper)" stroke-width="1.2" opacity=".5" stroke-linecap="round">
+              <path d="M40 232h60M120 244h50M210 236h70M300 248h56"/>
+            </g>
+            <!-- fields grid -->
+            <g stroke="var(--rule)" stroke-width="1" opacity=".85">
+              <path d="M0 60h400M0 118h400M0 168h400M84 0v208M172 0v208M262 0v208M338 0v208"/>
+            </g>
+            <!-- road -->
+            <path d="M-10 186C70 176 110 148 186 138c72-10 110-36 224-42" fill="none"
+                  stroke="var(--forest)" stroke-width="8" opacity=".14" stroke-linecap="round"/>
+            <path d="M-10 186C70 176 110 148 186 138c72-10 110-36 224-42" fill="none"
+                  stroke="var(--forest)" stroke-width="2.2" opacity=".55" stroke-dasharray="7 7" stroke-linecap="round"/>
+            <!-- hills -->
+            <g style="fill:var(--art-mid)" opacity=".3">
+              <path d="M292 118c0-18 28-32 50-16 20-14 48 0 48 22v44h-98Z"/>
+            </g>
+            <!-- pin -->
+            <circle cx="196" cy="137" r="13" style="fill:var(--amber)" opacity=".25"/>
+            <circle cx="196" cy="137" r="5.4" style="fill:var(--forest)"/>
+            <text x="196" y="108" text-anchor="middle" font-size="9" letter-spacing="1.6"
+                  style="fill:var(--ink-3);font-family:'JetBrains Mono',monospace">HWADO · 1874</text>
+            <text x="20" y="196" font-size="8.5" letter-spacing="1.4"
+                  style="fill:var(--ink-3);font-family:'JetBrains Mono',monospace">HAEANNAM-RO</text>
+          </svg>
+          <span class="pin">농부의아침펜션</span>
+        </div>
+
+        <div>
+          <p class="addr">인천광역시 강화군 화도면<br>해안남로 1874<small>카카오맵에서 ‘농부의아침펜션’으로 검색하셔도 됩니다.</small></p>
+          <div class="way-acts">
+            <a class="btn btn-solid btn-sm" href="https://map.kakao.com/link/search/%EC%9D%B8%EC%B2%9C%20%EA%B0%95%ED%99%94%EA%B5%B0%20%ED%99%94%EB%8F%84%EB%A9%B4%20%ED%95%B4%EC%95%88%EB%82%A8%EB%A1%9C%201874" target="_blank" rel="noopener">카카오맵 길찾기</a>
+            <a class="btn btn-line btn-sm" href="tel:01042770381">전화하기</a>
+          </div>
+
+          <div class="notes">
+            <p class="note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5a11 11 0 0 1 16 0M7 13a7 7 0 0 1 10 0M10 16.4a3 3 0 0 1 4 0"/><circle cx="12" cy="19.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+              <span><b>Wi-Fi · 스마트 TV</b> — 전 객실 개별 와이파이와 스마트 TV(유튜브·OTT 시청 가능)가 있어요. 위 객실 안내에서 방별 와이파이 이름과 암호를 바로 확인하실 수 있습니다.</span>
+            </p>
+            <p class="note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4v4.9l3.4 1.9"/></svg>
+              <span><b>입·퇴실 시간</b> — 체크인 15:00 / 체크아웃 11:00. 22시 이후 입실하실 때는 미리 연락해 주세요.</span>
+            </p>
+            <p class="note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20.5V5.2c0-.9.7-1.7 1.7-1.7h10.6c.9 0 1.7.7 1.7 1.7v15.3"/><path d="M3.5 20.5h17"/><circle cx="14.6" cy="12.3" r="1.1"/></svg>
+              <span><b>객실</b> — 밤의풍경 · 들꽃향기 · 아침고요 · 하늘지기 4실. 원하는 방이 있으면 문의 때 말씀해 주세요.</span>
+            </p>
+            <p class="note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5h1.6l1.4-6.2c.1-.6.6-1 1.2-1h7.6c.6 0 1.1.4 1.2 1l1.4 6.2H20"/><circle cx="7.2" cy="17.8" r="1.6"/><circle cx="16.8" cy="17.8" r="1.6"/><path d="M4 19.4h16"/></svg>
+              <span><b>픽업 · 주차</b> — 주차 무료. 픽업은 하루 전 전화 주시면 화도 · 온수리터미널에서 가능합니다.</span>
+            </p>
+            <p class="note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2s6.4-5.2 6.4-9.6a6.4 6.4 0 1 0-12.8 0c0 4.4 6.4 9.6 6.4 9.6Z"/><circle cx="12" cy="10.4" r="2.2"/></svg>
+              <span><b>알려 드려요</b> — 반려동물 동반은 안 됩니다. 전 객실 금연, 객실 안 직화 요리는 금지입니다.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 06 booking ================= -->
+  <section class="sec" id="booking">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="idx">06</span>
+        <h2>예약 문의</h2>
+        <span class="sec-note">Reservation</span>
+      </div>
+
+      <div class="bk">
+        <p class="bk-lede">날짜와 인원을 고르면 문의 문구가 바로 만들어져요. 문자로 보내거나, 복사해서 전화로 말씀하셔도 됩니다. 바베큐는 숯+그릴 2인 20,000원 · 4인 30,000원이에요.</p>
+
+        <div class="bk-form">
+          <div class="dates">
+            <label class="field">
+              <span>체크인</span>
+              <input type="date" id="cin" aria-label="체크인 날짜">
+            </label>
+            <label class="field">
+              <span>체크아웃</span>
+              <input type="date" id="cout" aria-label="체크아웃 날짜">
+            </label>
+          </div>
+          <p class="hint" id="dateHint" hidden></p>
+
+          <div>
+            <span class="row-label">인원</span>
+            <div class="counters">
+              <div class="counter">
+                <em>성인</em>
+                <button type="button" data-step="adults:-1" aria-label="성인 줄이기">−</button>
+                <b id="adultsVal">2</b>
+                <button type="button" data-step="adults:1" aria-label="성인 늘리기">+</button>
+              </div>
+              <div class="counter">
+                <em>아동</em>
+                <button type="button" data-step="children:-1" aria-label="아동 줄이기">−</button>
+                <b id="childrenVal">0</b>
+                <button type="button" data-step="children:1" aria-label="아동 늘리기">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <span class="row-label">희망 객실</span>
+            <div class="seg" role="group" aria-label="희망 객실">
+              <button type="button" data-room="밤의풍경" aria-pressed="true" class="on">밤의풍경</button>
+              <button type="button" data-room="들꽃향기" aria-pressed="false">들꽃향기</button>
+              <button type="button" data-room="아침고요" aria-pressed="false">아침고요</button>
+              <button type="button" data-room="하늘지기" aria-pressed="false">하늘지기</button>
+              <button type="button" data-room="상관없음" aria-pressed="false">상관없음</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="row-label">바베큐</span>
+            <div class="seg" role="group" aria-label="바베큐 이용 여부">
+              <button type="button" data-bbq="1" aria-pressed="true" class="on">이용 희망</button>
+              <button type="button" data-bbq="0" aria-pressed="false">이용 안 함</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview">
+          <span class="pv-k">보낼 문구</span>
+          <pre id="msg"></pre>
+        </div>
+
+        <div class="bk-acts">
+          <a class="btn btn-solid" href="tel:01042770381">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 5 5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"/></svg>
+            전화로 문의
+          </a>
+          <button class="btn btn-line" id="copyBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.4" y="8.4" width="11.4" height="11.4" rx="2"/><path d="M15.6 5.6H6.2a2 2 0 0 0-2 2v9.4"/></svg>
+            <span id="copyLabel">문구 복사</span>
+          </button>
+          <button class="btn btn-line" id="smsBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.6h16v10.2H9.4L5.6 19v-3.2H4Z"/><path d="M8 9.4h8M8 12.4h5"/></svg>
+            문자로 보내기
+          </button>
+        </div>
+        <p class="copy-note" id="copyNote" hidden></p>
+        <p class="sms-note">이 화면에서는 문자 앱이 직접 열리지 않아요. 위 버튼을 누르면 문구가 복사되니, 문자 앱에 붙여넣어 <a href="tel:01042770381">010-4277-0381</a>로 보내 주세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p class="foot-brand">농부의아침펜션</p>
+      <p>인천광역시 강화군 화도면 해안남로 1874</p>
+      <p><a href="tel:01042770381">010-4277-0381</a></p>
+      <p class="copy">Farmer&rsquo;s Morning · Ganghwa</p>
+    </div>
+  </footer>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <button class="lb-close" id="lbClose" type="button" aria-label="닫기">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="이전 사진">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 8 12l6.5 7"/></svg>
+  </button>
+  <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="다음 사진">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5 16 12l-6.5 7"/></svg>
+  </button>
+  <figure class="lb-fig">
+    <img id="lbImg" alt="">
+    <figcaption class="lb-cap">
+      <b id="lbTitle"></b>
+      <span id="lbDesc"></span>
+      <small id="lbCount"></small>
+    </figcaption>
+  </figure>
+</div>
+
+<!-- ================= player ================= -->
+<div class="player" id="player" role="region" aria-label="배경 음악 플레이어">
+  <audio id="audio" preload="metadata" playsinline></audio>
+  <div class="pl-bar">
+    <button class="pl-main" id="plExpand" type="button" aria-expanded="false" aria-controls="plBody" aria-label="플레이어 펼치기">
+      <span class="pl-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="pl-txt">
+        <b id="plName">아침 바람</b>
+        <small id="plMeta">배경 음악 · 탭해서 재생</small>
+      </span>
+      <span class="pl-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></span>
+    </button>
+    <button class="pl-play" id="plPlay" type="button" aria-label="재생">
+      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6c0 .6.7 1 1.2.6l9.4-6.8c.5-.3.5-1 0-1.3L9.2 4.6C8.7 4.2 8 4.6 8 5.2Z"/></svg>
+      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.3"/><rect x="13.5" y="5" width="4" height="14" rx="1.3"/></svg>
+    </button>
+  </div>
+
+  <div class="pl-body" id="plBody">
+    <div class="pl-body-in">
+      <div class="pl-tracks" id="plTracks" role="group" aria-label="곡 선택"></div>
+
+      <div class="pl-seek">
+        <span id="tcur">0:00</span>
+        <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="재생 위치">
+        <span id="tdur">0:00</span>
+      </div>
+
+      <div class="pl-foot">
+        <p class="pl-note" id="plNote">세 곡이 끝나면 다음 곡으로 이어져요.</p>
+        <button class="ly-btn" id="lyBtn" type="button" aria-expanded="false" aria-controls="plLyrics">가사 보기</button>
+      </div>
+      <div class="lyrics" id="plLyrics" hidden></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------------- mood ---------------- */
+  var root = document.documentElement;
+  var moodBtn = document.getElementById('moodBtn');
+  var moodLabel = document.getElementById('moodLabel');
+  var metaTheme = document.getElementById('themeColor');
+
+  function applyMood(m, persist){
+    var night = m === 'night';
+    root.setAttribute('data-mood', night ? 'night' : 'morning');
+    if (moodLabel) moodLabel.textContent = night ? '아침 무드' : '밤 무드';
+    if (moodBtn) moodBtn.setAttribute('aria-label', night ? '아침 무드로 바꾸기' : '밤 무드로 바꾸기');
+    if (moodBtn) moodBtn.setAttribute('aria-pressed', night ? 'true' : 'false');
+    if (metaTheme) metaTheme.setAttribute('content', night ? '#111310' : '#F6F1E6');
+    if (persist){
+      try{ localStorage.setItem('mfp.mood', night ? 'night' : 'morning'); }catch(e){}
+    }
+  }
+  applyMood(root.getAttribute('data-mood') || 'morning', false);
+  if (moodBtn){
+    moodBtn.addEventListener('click', function(){
+      applyMood(root.getAttribute('data-mood') === 'night' ? 'morning' : 'night', true);
+    });
+  }
+
+  /* ---------------- header ---------------- */
+  var topEl = document.getElementById('top');
+  function onScroll(){
+    if (!topEl) return;
+    if (window.scrollY > 10) topEl.classList.add('stuck');
+    else topEl.classList.remove('stuck');
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ---------------- around filter ---------------- */
+  var chips = [].slice.call(document.querySelectorAll('.chip'));
+  var places = [].slice.call(document.querySelectorAll('.place'));
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var cat = chip.getAttribute('data-cat');
+      chips.forEach(function(c){
+        var on = c === chip;
+        c.classList.toggle('on', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      places.forEach(function(p){
+        var show = cat === 'all' || p.getAttribute('data-cat') === cat;
+        if (show) p.removeAttribute('hidden');
+        else p.setAttribute('hidden','');
+      });
+    });
+  });
+
+  /* ---------------- booking builder ---------------- */
+  var bk = {in:'', out:'', adults:2, children:0, room:'밤의풍경', bbq:true};
+  try{
+    var raw = sessionStorage.getItem('mfp.draft');
+    if (raw){
+      var saved = JSON.parse(raw);
+      if (saved && typeof saved === 'object'){
+        bk.in = saved.in || '';
+        bk.out = saved.out || '';
+        bk.adults = saved.adults || 2;
+        bk.children = saved.children || 0;
+        bk.room = saved.room || '밤의풍경';
+        bk.bbq = saved.bbq !== false;
+      }
+    }
+  }catch(e){}
+
+  var cin = document.getElementById('cin');
+  var cout = document.getElementById('cout');
+  var adultsVal = document.getElementById('adultsVal');
+  var childrenVal = document.getElementById('childrenVal');
+  var msgEl = document.getElementById('msg');
+  var smsBtn = document.getElementById('smsBtn');
+  var copyBtn = document.getElementById('copyBtn');
+  var copyNote = document.getElementById('copyNote');
+  var copyLabel = document.getElementById('copyLabel');
+  var dateHint = document.getElementById('dateHint');
+
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function todayStr(){
+    var t = new Date();
+    return t.getFullYear() + '-' + pad2(t.getMonth() + 1) + '-' + pad2(t.getDate());
+  }
+  var today = todayStr();
+  if (cin) cin.min = today;
+  if (cout) cout.min = today;
+
+  function fmtDate(v){
+    if (!v) return '';
+    var d = new Date(v + 'T00:00:00');
+    if (isNaN(d.getTime())) return '';
+    var w = ['일','월','화','수','목','금','토'][d.getDay()];
+    return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + '(' + w + ')';
+  }
+  function nights(){
+    if (!bk.in || !bk.out) return 0;
+    var a = new Date(bk.in + 'T00:00:00');
+    var b = new Date(bk.out + 'T00:00:00');
+    if (isNaN(a.getTime()) || isNaN(b.getTime())) return 0;
+    return Math.round((b - a) / 86400000);
+  }
+  function message(){
+    var n = nights();
+    var lines = ['[농부의아침펜션 예약 문의]'];
+    if (bk.in || bk.out){
+      var when = (bk.in ? fmtDate(bk.in) : '체크인 미정') + ' ~ ' + (bk.out ? fmtDate(bk.out) : '체크아웃 미정');
+      if (n > 0) when += ' · ' + n + '박';
+      lines.push('· 일정: ' + when);
+    } else {
+      lines.push('· 일정: 날짜는 전화로 상의하고 싶어요');
+    }
+    var people = '성인 ' + bk.adults + '명';
+    if (bk.children > 0) people += ', 아동 ' + bk.children + '명';
+    lines.push('· 인원: ' + people);
+    lines.push('· 객실: ' + bk.room);
+    lines.push('· 바베큐: ' + (bk.bbq ? '이용 희망' : '이용 안 함'));
+    lines.push('');
+    lines.push('가능한 날짜인지, 요금 안내 부탁드립니다.');
+    return lines.join('\n');
+  }
+  function saveDraft(){
+    try{ sessionStorage.setItem('mfp.draft', JSON.stringify(bk)); }catch(e){}
+  }
+
+  function renderBooking(){
+    if (cin && cin.value !== bk.in) cin.value = bk.in;
+    if (cout && cout.value !== bk.out) cout.value = bk.out;
+    if (adultsVal) adultsVal.textContent = bk.adults;
+    if (childrenVal) childrenVal.textContent = bk.children;
+
+    var n = nights();
+    if (dateHint){
+      if (bk.in && bk.out && n <= 0){
+        dateHint.hidden = false;
+        dateHint.textContent = '체크아웃은 체크인 다음 날 이후로 골라 주세요.';
+      } else if (bk.in && bk.out){
+        dateHint.hidden = false;
+        dateHint.textContent = n + '박 일정으로 문구를 만들었어요.';
+      } else {
+        dateHint.hidden = true;
+      }
+    }
+
+    var text = message();
+    if (msgEl) msgEl.textContent = text;
+
+    [].slice.call(document.querySelectorAll('[data-room]')).forEach(function(b){
+      var on = b.getAttribute('data-room') === bk.room;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    [].slice.call(document.querySelectorAll('[data-bbq]')).forEach(function(b){
+      var on = (b.getAttribute('data-bbq') === '1') === bk.bbq;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  if (cin) cin.addEventListener('change', function(){
+    bk.in = cin.value;
+    if (bk.out && nights() <= 0) bk.out = '';
+    saveDraft(); renderBooking();
+  });
+  if (cout) cout.addEventListener('change', function(){
+    bk.out = cout.value;
+    saveDraft(); renderBooking();
+  });
+
+  [].slice.call(document.querySelectorAll('[data-step]')).forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var parts = btn.getAttribute('data-step').split(':');
+      var key = parts[0];
+      var delta = parseInt(parts[1], 10);
+      var min = key === 'adults' ? 1 : 0;
+      var val = (bk[key] || 0) + delta;
+      if (val < min) val = min;
+      if (val > 10) val = 10;
+      bk[key] = val;
+      saveDraft(); renderBooking();
+    });
+  });
+
+  [].slice.call(document.querySelectorAll('[data-room]')).forEach(function(btn){
+    btn.addEventListener('click', function(){
+      bk.room = btn.getAttribute('data-room');
+      saveDraft(); renderBooking();
+    });
+  });
+  [].slice.call(document.querySelectorAll('[data-bbq]')).forEach(function(btn){
+    btn.addEventListener('click', function(){
+      bk.bbq = btn.getAttribute('data-bbq') === '1';
+      saveDraft(); renderBooking();
+    });
+  });
+
+  var noteTimer = null;
+  function showCopyNote(text){
+    if (!copyNote) return;
+    copyNote.hidden = false;
+    copyNote.textContent = text;
+    if (noteTimer) clearTimeout(noteTimer);
+    noteTimer = setTimeout(function(){ copyNote.hidden = true; }, 3200);
+  }
+
+  function legacyCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    var ok = false;
+    try{
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      ok = document.execCommand('copy');
+    }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function selectMessage(){
+    if (!msgEl) return false;
+    try{
+      var range = document.createRange();
+      range.selectNodeContents(msgEl);
+      var sel = window.getSelection();
+      if (!sel) return false;
+      sel.removeAllRanges();
+      sel.addRange(range);
+      return true;
+    }catch(e){ return false; }
+  }
+
+  if (copyBtn) copyBtn.addEventListener('click', function(){
+    if (legacyCopy(message())){
+      showCopyNote('문구를 복사했어요. 문자 앱에 붙여넣어 주세요.');
+      if (copyLabel) copyLabel.textContent = '복사 완료';
+      setTimeout(function(){ if (copyLabel) copyLabel.textContent = '문구 복사'; }, 1800);
+      return;
+    }
+    if (selectMessage()){
+      showCopyNote('문구를 선택해 두었어요. 길게 눌러 ‘복사’를 골라 주세요.');
+    } else {
+      showCopyNote('위 문구를 길게 눌러 선택한 뒤 복사해 주세요.');
+    }
+  });
+
+  if (smsBtn) smsBtn.addEventListener('click', function(){
+    if (legacyCopy(message())){
+      showCopyNote('문구를 복사했어요. 문자 앱에서 010-4277-0381로 붙여넣어 보내 주세요.');
+    } else if (selectMessage()){
+      showCopyNote('문구를 선택해 두었어요. 길게 눌러 ‘복사’를 고른 뒤 문자로 보내 주세요.');
+    } else {
+      showCopyNote('위 문구를 길게 눌러 선택한 뒤 복사해 주세요.');
+    }
+  });
+
+  renderBooking();
+
+  /* ---------------- player ---------------- */
+  var TRACKS = [
+    {src:'song-morning.mp3', name:'아침 바람', meta:'상쾌하고 경쾌한 · 농부의 아침'},
+    {src:'song-night.mp3', name:'밤 불멍', meta:'따뜻하고 잔잔한 · 농부의 아침'},
+    {src:'song-winter-folk.mp3', name:'겨울 통기타', meta:'맑은 여성 보컬 · 농부의 아침'}
+  ];
+  var LYRICS = [
+    {h:'VERSE 1', lines:['복잡한 도시를 뒤로하고 달리면','어느새 붉게 물든 동막의 바다','해안남로 길 따라 들어선 마당엔','포근한 겨울바람이 먼저 쉬어가네']},
+    {h:'VERSE 2', lines:['타닥타닥 피어나는 작은 불꽃에','달콤한 고구마 익어가는 밤','별빛이 쏟아지는 마니산 아래','우리의 밤은 조용히 깊어가고','내일은 더 눈부실, 농부의 아침']},
+    {h:'CHORUS', lines:['지친 맘 쉬어가는 곳','여기는, 농부의 아침']}
+  ];
+
+  var audio = document.getElementById('audio');
+  var player = document.getElementById('player');
+  var playBtn = document.getElementById('plPlay');
+  var expandBtn = document.getElementById('plExpand');
+  var plName = document.getElementById('plName');
+  var plMeta = document.getElementById('plMeta');
+  var plNote = document.getElementById('plNote');
+  var trackWrap = document.getElementById('plTracks');
+  var seek = document.getElementById('seek');
+  var tcur = document.getElementById('tcur');
+  var tdur = document.getElementById('tdur');
+  var lyBtn = document.getElementById('lyBtn');
+  var lyrics = document.getElementById('plLyrics');
+
+  var idx = 0;
+  var seeking = false;
+  var started = false;
+
+  try{
+    var st = parseInt(sessionStorage.getItem('mfp.track'), 10);
+    if (!isNaN(st) && st >= 0 && st < TRACKS.length) idx = st;
+  }catch(e){}
+
+  function fmt(s){
+    if (!isFinite(s) || s < 0) s = 0;
+    var m = Math.floor(s / 60), sec = Math.floor(s % 60);
+    return m + ':' + (sec < 10 ? '0' : '') + sec;
+  }
+
+  if (trackWrap){
+    var thtml = '';
+    for (var i = 0; i < TRACKS.length; i++){
+      thtml += '<button class="pl-track" type="button" data-i="' + i + '" aria-pressed="false">' +
+        '<span class="n">' + (i + 1 < 10 ? '0' : '') + (i + 1) + '</span>' +
+        '<span><b>' + TRACKS[i].name + '</b><small>' + TRACKS[i].meta + '</small></span>' +
+        '<span class="bar" aria-hidden="true"></span>' +
+        '</button>';
+    }
+    trackWrap.innerHTML = thtml;
+  }
+  var trackBtns = [].slice.call(document.querySelectorAll('.pl-track'));
+
+  if (lyrics){
+    var lhtml = '';
+    for (var j = 0; j < LYRICS.length; j++){
+      lhtml += '<div class="st"><div class="sh">' + LYRICS[j].h + '</div>';
+      for (var k = 0; k < LYRICS[j].lines.length; k++){
+        lhtml += '<span class="ln">' + LYRICS[j].lines[k] + '</span>';
+      }
+      lhtml += '</div>';
+    }
+    lyrics.innerHTML = lhtml;
+  }
+
+  function updateHead(){
+    var t = TRACKS[idx];
+    if (plName) plName.textContent = t.name;
+    if (plMeta) plMeta.textContent = (started || !audio.paused) ? t.meta : '배경 음악 · 탭해서 재생';
+    trackBtns.forEach(function(b){
+      var on = parseInt(b.getAttribute('data-i'), 10) === idx;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function setProgress(){
+    if (!audio) return;
+    if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+    var p = Math.min(100, Math.max(0, (audio.currentTime / audio.duration) * 100));
+    if (seek){
+      seek.value = Math.round(p * 10);
+      seek.style.setProperty('--p', p + '%');
+    }
+    if (tcur) tcur.textContent = fmt(audio.currentTime);
+    if (tdur) tdur.textContent = fmt(audio.duration);
+  }
+
+  function load(i, autoplay){
+    idx = i;
+    try{ sessionStorage.setItem('mfp.track', String(i)); }catch(e){}
+    updateHead();
+    audio.src = TRACKS[i].src;
+    audio.load();
+    if (seek) seek.value = 0;
+    if (seek) seek.style.setProperty('--p','0%');
+    if (tcur) tcur.textContent = '0:00';
+    if (tdur) tdur.textContent = '0:00';
+    if (autoplay) play();
+  }
+
+  function play(){
+    var p = audio.play();
+    if (p && p.catch){
+      p.catch(function(){
+        if (plNote) plNote.textContent = '재생 버튼을 한 번 더 눌러 주세요.';
+      });
+    }
+  }
+
+  if (audio){
+    audio.addEventListener('loadedmetadata', function(){
+      if (tdur) tdur.textContent = fmt(audio.duration);
+      setProgress();
+    });
+    audio.addEventListener('timeupdate', function(){ if (!seeking) setProgress(); });
+    audio.addEventListener('play', function(){
+      started = true;
+      if (player) player.classList.add('playing');
+      if (playBtn){
+        playBtn.classList.add('playing');
+        playBtn.setAttribute('aria-label','일시정지');
+      }
+      updateHead();
+    });
+    audio.addEventListener('pause', function(){
+      if (player) player.classList.remove('playing');
+      if (playBtn){
+        playBtn.classList.remove('playing');
+        playBtn.setAttribute('aria-label','재생');
+      }
+      updateHead();
+    });
+    audio.addEventListener('ended', function(){
+      var next = (idx + 1) % TRACKS.length;
+      load(next, true);
+    });
+    audio.src = TRACKS[idx].src;
+    updateHead();
+  }
+
+  if (playBtn) playBtn.addEventListener('click', function(){
+    if (audio.paused) play(); else audio.pause();
+  });
+
+  if (expandBtn){
+    expandBtn.addEventListener('click', function(){
+      var open = !player.classList.contains('open');
+      player.classList.toggle('open', open);
+      expandBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      expandBtn.setAttribute('aria-label', open ? '플레이어 접기' : '플레이어 펼치기');
+    });
+  }
+
+  trackBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var i = parseInt(btn.getAttribute('data-i'), 10);
+      if (i === idx){
+        if (audio.paused) play();
+        return;
+      }
+      load(i, true);
+    });
+  });
+
+  if (seek){
+    seek.addEventListener('input', function(){
+      seeking = true;
+      if (Number.isFinite(audio.duration) && audio.duration > 0){
+        var p = seek.value / 1000;
+        seek.style.setProperty('--p', (p * 100) + '%');
+        if (tcur) tcur.textContent = fmt(p * audio.duration);
+      }
+    });
+    function commitSeek(){
+      if (Number.isFinite(audio.duration) && audio.duration > 0){
+        audio.currentTime = (seek.value / 1000) * audio.duration;
+      }
+      seeking = false;
+      setProgress();
+    }
+    seek.addEventListener('change', commitSeek);
+    seek.addEventListener('pointerup', commitSeek);
+    document.addEventListener('pointerup', function(){ if (seeking) commitSeek(); });
+  }
+
+  if (lyBtn) lyBtn.addEventListener('click', function(){
+    var open = lyrics.hasAttribute('hidden');
+    if (open) lyrics.removeAttribute('hidden');
+    else lyrics.setAttribute('hidden','');
+    lyBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    lyBtn.textContent = open ? '가사 접기' : '가사 보기';
+  });
+})();
+</script>
+<script>
+(function(){
+  'use strict';
+  var lb = document.getElementById('lb');
+  if (!lb) return;
+  var img = document.getElementById('lbImg');
+  var ttl = document.getElementById('lbTitle');
+  var dsc = document.getElementById('lbDesc');
+  var cnt = document.getElementById('lbCount');
+  var btnClose = document.getElementById('lbClose');
+  var btnPrev = document.getElementById('lbPrev');
+  var btnNext = document.getElementById('lbNext');
+  var buttons = [].slice.call(document.querySelectorAll('[data-gal]'));
+
+  var items = buttons.map(function(b){
+    var fig = b.closest('figure');
+    var im = fig.querySelector('img');
+    var cap = fig.querySelector('figcaption');
+    var strong = cap ? cap.querySelector('b') : null;
+    var title = strong ? strong.textContent.trim() : '';
+    var desc = '';
+    if (cap){
+      desc = cap.textContent;
+      if (title) desc = desc.replace(title, '');
+      desc = desc.replace(/\s+/g, ' ').trim();
+    }
+    return {src: im.getAttribute('src'), alt: im.getAttribute('alt') || '', title: title, desc: desc};
+  });
+
+  var idx = 0, lastFocus = null, touchX = 0;
+
+  function render(){
+    var it = items[idx];
+    img.setAttribute('src', it.src);
+    img.setAttribute('alt', it.alt);
+    ttl.textContent = it.title;
+    dsc.textContent = it.desc;
+    cnt.textContent = (idx + 1) + ' / ' + items.length;
+  }
+  function open(i, from){
+    idx = i;
+    lastFocus = from || document.activeElement;
+    render();
+    lb.classList.add('open');
+    document.documentElement.classList.add('lb-open');
+    try{ btnClose.focus({preventScroll:true}); }catch(e){ btnClose.focus(); }
+  }
+  function close(){
+    lb.classList.remove('open');
+    document.documentElement.classList.remove('lb-open');
+    if (lastFocus && lastFocus.focus){
+      try{ lastFocus.focus({preventScroll:true}); }catch(e){ lastFocus.focus(); }
+    }
+  }
+  function step(d){
+    if (items.length < 2) return;
+    idx = (idx + d + items.length) % items.length;
+    render();
+  }
+
+  buttons.forEach(function(b, i){
+    b.addEventListener('click', function(){ open(i, b); });
+  });
+  btnClose.addEventListener('click', close);
+  btnPrev.addEventListener('click', function(){ step(-1); });
+  btnNext.addEventListener('click', function(){ step(1); });
+  lb.addEventListener('click', function(e){
+    if (e.target === lb || (e.target.classList && e.target.classList.contains('lb-fig'))) close();
+  });
+  document.addEventListener('keydown', function(e){
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') step(-1);
+    else if (e.key === 'ArrowRight') step(1);
+  });
+  lb.addEventListener('touchstart', function(e){
+    if (e.touches.length === 1) touchX = e.touches[0].clientX;
+  }, {passive:true});
+  lb.addEventListener('touchend', function(e){
+    if (!e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 45) step(dx > 0 ? -1 : 1);
+  }, {passive:true});
+})();
+</script>
+</body>
+</html>
