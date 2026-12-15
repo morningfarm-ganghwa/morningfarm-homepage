@@ -586,6 +586,117 @@ html.lb-open,html.lb-open body{overflow:hidden}
   font-size:11.5px;color:var(--amber);line-height:1.6;margin-top:-2px;
 }
 .hint[hidden]{display:none}
+
+/* 예약 달력 */
+.cal{
+  border:1px solid var(--rule-soft);border-radius:16px;
+  background:var(--paper);padding:14px 12px 9px;
+  min-width:0;max-width:430px;margin-inline:auto;
+}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cal-title{
+  font-family:'Hahmlet',serif;font-size:15px;font-weight:600;
+  letter-spacing:-.02em;color:var(--ink);text-align:center;
+}
+.cal-nav{
+  flex:0 0 auto;width:31px;height:31px;border-radius:50%;
+  border:1px solid var(--rule);background:var(--paper-2);
+  display:grid;place-items:center;color:var(--ink-2);
+  transition:background .2s,opacity .2s;
+}
+.cal-nav svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cal-nav:active{background:var(--paper-3)}
+.cal-nav:disabled{opacity:.28}
+.cal-dow,.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));min-width:0}
+.cal-dow{margin-top:11px}
+.cal-dow span{
+  text-align:center;font-family:'JetBrains Mono',monospace;font-size:8.5px;
+  letter-spacing:.1em;color:var(--ink-3);padding-bottom:5px;
+}
+.cal-dow span:first-child{color:var(--amber)}
+.cal-day{
+  position:relative;display:grid;place-items:center;min-width:0;
+  height:39px;padding:0;border-radius:0;background:transparent;
+}
+.cal-day .d{
+  display:grid;place-items:center;
+  width:30px;height:30px;border-radius:50%;
+  font-family:'Pretendard',sans-serif;font-size:12.5px;font-weight:600;
+  color:var(--ink-2);letter-spacing:-.01em;
+  transition:background .18s,color .18s;
+}
+.cal-day.sun .d{color:var(--amber)}
+.cal-day:disabled{pointer-events:none}
+.cal-day:disabled .d{color:var(--ink-3);opacity:.38}
+.cal-day.is-blank{pointer-events:none}
+.cal-day.in-range{background:color-mix(in srgb,var(--forest) 13%,transparent)}
+.cal-day.band-start{border-radius:15px 0 0 15px}
+.cal-day.band-end{border-radius:0 15px 15px 0}
+.cal-day.band-single{border-radius:15px}
+.cal-day.is-in .d,.cal-day.is-out .d{background:var(--forest);color:var(--btn-ink)}
+.cal-day.is-out .d{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--forest) 50%,transparent)}
+.cal-day.is-today::after{
+  content:'';position:absolute;left:50%;bottom:2px;
+  width:3px;height:3px;margin-left:-1.5px;border-radius:50%;
+  background:var(--amber);
+}
+.cal-day.is-today.is-in::after,.cal-day.is-today.is-out::after{display:none}
+.cal-foot{
+  display:flex;flex-wrap:wrap;align-items:center;gap:5px 11px;
+  margin-top:9px;padding-top:9px;border-top:1px dashed var(--rule);
+  font-size:10.5px;line-height:1.5;color:var(--ink-3);
+}
+.cal-foot .lg{display:inline-flex;align-items:center;gap:5px}
+.cal-foot .lg i{display:block;flex:0 0 auto}
+.cal-foot .lg-in i,.cal-foot .lg-out i{width:9px;height:9px;border-radius:50%}
+.cal-foot .lg-in i{background:var(--forest)}
+.cal-foot .lg-out i{box-shadow:inset 0 0 0 1.5px var(--forest)}
+.cal-sel{
+  margin-left:auto;font-family:'JetBrains Mono',monospace;
+  font-size:9.5px;letter-spacing:.02em;color:var(--ink-2);
+}
+
+/* 예상 요금 */
+.price{
+  margin-top:clamp(18px,3.6vw,24px);
+  border:1px solid var(--rule-soft);border-radius:16px;
+  background:var(--paper);padding:15px 16px 14px;
+}
+.price-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.price .pv-k{
+  display:block;font-family:'JetBrains Mono',monospace;
+  font-size:9px;letter-spacing:.16em;color:var(--ink-3);text-transform:uppercase;
+}
+.price-tag{
+  font-family:'JetBrains Mono',monospace;font-size:9px;
+  letter-spacing:.08em;color:var(--amber);text-transform:uppercase;white-space:nowrap;
+}
+.price-rows{display:grid;gap:7px}
+.price-rows li{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  font-size:11.5px;line-height:1.6;color:var(--ink-2);
+}
+.price-rows li > span{min-width:0}
+.price-rows li b{
+  flex:0 0 auto;font-family:'Pretendard',sans-serif;
+  font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap;
+}
+.price-total{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  margin-top:11px;padding-top:11px;border-top:1px solid var(--rule-soft);
+}
+.price-total span{
+  font-family:'Hahmlet',serif;font-size:12.5px;
+  letter-spacing:-.01em;color:var(--ink-2);
+}
+.price-total b{
+  font-family:'Hahmlet',serif;font-size:clamp(16px,4.2vw,22px);
+  font-weight:600;letter-spacing:-.03em;color:var(--forest);
+  text-align:right;
+}
+.price-note{margin-top:11px;font-size:10.5px;line-height:1.75;color:var(--ink-3)}
+.price-warn{margin-top:8px;font-size:10.5px;line-height:1.7;color:var(--amber)}
+.price-warn[hidden]{display:none}
 .row-label{
   font-family:'JetBrains Mono',monospace;font-size:9px;
   letter-spacing:.16em;color:var(--ink-3);text-transform:uppercase;
@@ -1574,9 +1685,28 @@ html.lb-open,html.lb-open body{overflow:hidden}
       </div>
 
       <div class="bk">
-        <p class="bk-lede">날짜와 인원을 고르면 문의 문구가 바로 만들어져요. 문자로 보내거나, 복사해서 전화로 말씀하셔도 됩니다. 바베큐는 숯+그릴 2인 20,000원 · 4인 30,000원이에요.</p>
+        <p class="bk-lede">달력에서 날짜를 누르면 예상 요금과 문의 문구가 바로 만들어져요. 문자로 보내거나, 복사해서 전화로 말씀하셔도 됩니다. 바베큐는 숯+그릴 3인 이상 30,000원 · 2인 이하 20,000원이에요.</p>
 
         <div class="bk-form">
+          <div class="cal" id="cal" role="group" aria-label="예약 달력">
+            <div class="cal-head">
+              <button class="cal-nav" id="calPrev" type="button" aria-label="이전 달">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg>
+              </button>
+              <b class="cal-title" id="calTitle">2026년 12월</b>
+              <button class="cal-nav" id="calNext" type="button" aria-label="다음 달">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+            <div class="cal-dow" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+            <div class="cal-grid" id="calGrid"></div>
+            <p class="cal-foot">
+              <span class="lg lg-in"><i></i>체크인</span>
+              <span class="lg lg-out"><i></i>체크아웃</span>
+              <span class="cal-sel" id="calSel">날짜를 눌러 주세요</span>
+            </p>
+          </div>
+
           <div class="dates">
             <label class="field">
               <span>체크인</span>
@@ -1614,7 +1744,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
               <button type="button" data-room="들꽃향기" aria-pressed="false">들꽃향기</button>
               <button type="button" data-room="아침고요" aria-pressed="false">아침고요</button>
               <button type="button" data-room="하늘지기" aria-pressed="false">하늘지기</button>
-              <button type="button" data-room="상관없음" aria-pressed="false">상관없음</button>
+              <button type="button" data-room="객실 추천받기" aria-pressed="false">객실 추천받기</button>
             </div>
           </div>
 
@@ -1625,6 +1755,20 @@ html.lb-open,html.lb-open body{overflow:hidden}
               <button type="button" data-bbq="0" aria-pressed="false">이용 안 함</button>
             </div>
           </div>
+        </div>
+
+        <div class="price" id="priceBox">
+          <div class="price-head">
+            <span class="pv-k">예상 요금</span>
+            <small class="price-tag" id="priceTag">1박 기준</small>
+          </div>
+          <ul class="price-rows" id="priceRows"></ul>
+          <div class="price-total">
+            <span>예상 합계</span>
+            <b id="priceTotal">130,000원</b>
+          </div>
+          <p class="price-warn" id="priceWarn" hidden></p>
+          <p class="price-note">위 금액은 기본 요금(2026-12-12 야놀자 조회 기준)이며, 주말·성수기·할인 적용에 따라 달라질 수 있어요. 정확한 날짜별 요금과 빈방 여부는 야놀자 실시간 예약이나 전화(010-4277-0381)로 확인하실 수 있습니다.</p>
         </div>
 
         <div class="preview">
@@ -1791,7 +1935,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
         bk.out = saved.out || '';
         bk.adults = saved.adults || 2;
         bk.children = saved.children || 0;
-        bk.room = saved.room || '밤의풍경';
+        bk.room = (saved.room === '상관없음' ? '객실 추천받기' : (saved.room || '밤의풍경'));
         bk.bbq = saved.bbq !== false;
       }
     }
@@ -1846,6 +1990,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
     lines.push('· 인원: ' + people);
     lines.push('· 객실: ' + bk.room);
     lines.push('· 바베큐: ' + (bk.bbq ? '이용 희망' : '이용 안 함'));
+    lines.push(priceLine());
     lines.push('');
     lines.push('가능한 날짜인지, 요금 안내 부탁드립니다.');
     return lines.join('\n');
@@ -1886,15 +2031,20 @@ html.lb-open,html.lb-open body{overflow:hidden}
       b.classList.toggle('on', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+
+    renderCal();
+    renderPrice();
   }
 
   if (cin) cin.addEventListener('change', function(){
     bk.in = cin.value;
     if (bk.out && nights() <= 0) bk.out = '';
+    calShowDate(bk.in || bk.out);
     saveDraft(); renderBooking();
   });
   if (cout) cout.addEventListener('change', function(){
     bk.out = cout.value;
+    calShowDate(bk.out || bk.in);
     saveDraft(); renderBooking();
   });
 
@@ -1988,6 +2138,177 @@ html.lb-open,html.lb-open body{overflow:hidden}
       showCopyNote('위 문구를 길게 눌러 선택한 뒤 복사해 주세요.');
     }
   });
+
+  /* ---------------- booking calendar & price ---------------- */
+  var calGrid = document.getElementById('calGrid');
+  var calTitle = document.getElementById('calTitle');
+  var calPrev = document.getElementById('calPrev');
+  var calNext = document.getElementById('calNext');
+  var calSel = document.getElementById('calSel');
+  var priceRows = document.getElementById('priceRows');
+  var priceTotal = document.getElementById('priceTotal');
+  var priceTag = document.getElementById('priceTag');
+  var priceWarn = document.getElementById('priceWarn');
+
+  var ROOMS = {
+    '밤의풍경': {price:130000, cap:2},
+    '들꽃향기': {price:150000, cap:2},
+    '아침고요': {price:150000, cap:2},
+    '하늘지기': {price:170000, cap:4}
+  };
+  var PRICE_MIN = 130000, PRICE_MAX = 170000;
+
+  var todayDate = new Date(today + 'T00:00:00');
+  var todayIdx = todayDate.getFullYear() * 12 + todayDate.getMonth();
+  var calY = todayDate.getFullYear();
+  var calM = todayDate.getMonth();
+  var CAL_MAX = 12;
+
+  function ymdOf(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function parseDay(v){
+    if (!v) return null;
+    var d = new Date(v + 'T00:00:00');
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function calShowDate(v){
+    var d = parseDay(v);
+    if (!d) return;
+    calY = d.getFullYear();
+    calM = d.getMonth();
+  }
+  function calIndex(){ return calY * 12 + calM; }
+  function shortDate(v){
+    var d = parseDay(v);
+    if (!d) return '';
+    return pad2(d.getMonth() + 1) + '.' + pad2(d.getDate());
+  }
+
+  function renderCal(){
+    if (!calGrid) return;
+    var firstDow = new Date(calY, calM, 1).getDay();
+    var daysInMonth = new Date(calY, calM + 1, 0).getDate();
+    var cells = [];
+    var i, key, cls;
+    for (i = 0; i < firstDow; i++){
+      cells.push('<span class="cal-day is-blank" aria-hidden="true"></span>');
+    }
+    for (i = 1; i <= daysInMonth; i++){
+      var dObj = new Date(calY, calM, i);
+      key = ymdOf(dObj);
+      cls = 'cal-day';
+      if (dObj.getDay() === 0) cls += ' sun';
+      if (key === today) cls += ' is-today';
+      var isIn = !!bk.in && key === bk.in;
+      var isOut = !!bk.out && key === bk.out;
+      var isMid = !!bk.in && !!bk.out && key > bk.in && key < bk.out;
+      if (isIn || isOut || isMid) cls += ' in-range';
+      if (isIn && isOut) cls += ' band-single';
+      else if (isIn && !bk.out) cls += ' band-single';
+      else {
+        if (isIn) cls += ' band-start';
+        if (isOut) cls += ' band-end';
+      }
+      if (isIn) cls += ' is-in';
+      if (isOut) cls += ' is-out';
+      var past = key < today;
+      cells.push('<button type="button" class="' + cls + '" data-d="' + key + '"' +
+        (past ? ' disabled' : '') +
+        ' aria-label="' + (calM + 1) + '월 ' + i + '일' +
+        (isIn ? ' 체크인' : '') + (isOut ? ' 체크아웃' : '') + '">' +
+        '<span class="d">' + i + '</span></button>');
+    }
+    calGrid.innerHTML = cells.join('');
+    if (calTitle) calTitle.textContent = calY + '년 ' + (calM + 1) + '월';
+    if (calPrev) calPrev.disabled = calIndex() <= todayIdx;
+    if (calNext) calNext.disabled = calIndex() >= todayIdx + CAL_MAX;
+    if (calSel){
+      var n = nights();
+      if (bk.in && bk.out && n > 0) calSel.textContent = shortDate(bk.in) + ' → ' + shortDate(bk.out) + ' · ' + n + '박';
+      else if (bk.in) calSel.textContent = shortDate(bk.in) + ' → 체크아웃 선택';
+      else calSel.textContent = '날짜를 눌러 주세요';
+    }
+  }
+
+  function pickDay(key){
+    if (!key || key < today) return;
+    if (!bk.in || bk.out || key <= bk.in){
+      bk.in = key;
+      bk.out = '';
+    } else {
+      bk.out = key;
+    }
+    saveDraft();
+    renderBooking();
+  }
+
+  if (calGrid) calGrid.addEventListener('click', function(ev){
+    var t = ev.target;
+    while (t && t !== calGrid && !(t.getAttribute && t.getAttribute('data-d'))) t = t.parentNode;
+    if (!t || t === calGrid) return;
+    pickDay(t.getAttribute('data-d'));
+  });
+  if (calPrev) calPrev.addEventListener('click', function(){
+    var idx = calIndex() - 1;
+    if (idx < todayIdx) return;
+    calY = Math.floor(idx / 12); calM = idx % 12;
+    renderCal();
+  });
+  if (calNext) calNext.addEventListener('click', function(){
+    var idx = calIndex() + 1;
+    if (idx > todayIdx + CAL_MAX) return;
+    calY = Math.floor(idx / 12); calM = idx % 12;
+    renderCal();
+  });
+
+  function won(n){ return n.toLocaleString('ko-KR') + '원'; }
+
+  function calc(){
+    var n = nights();
+    var nightsUsed = n > 0 ? n : 1;
+    var people = bk.adults + bk.children;
+    var info = ROOMS[bk.room] || null;
+    var rec = !info;
+    var roomLo = (rec ? PRICE_MIN : info.price) * nightsUsed;
+    var roomHi = (rec ? PRICE_MAX : info.price) * nightsUsed;
+    var bbq = bk.bbq ? (people >= 3 ? 30000 : 20000) : 0;
+    return {
+      n: n, nights: nightsUsed, people: people, rec: rec, info: info,
+      roomLo: roomLo, roomHi: roomHi, bbq: bbq,
+      lo: roomLo + bbq, hi: roomHi + bbq
+    };
+  }
+
+  function priceLine(){
+    var p = calc();
+    var base = p.n > 0 ? p.n + '박 기준' : '1박 기준';
+    var amount = p.rec ? won(p.lo) + ' ~ ' + won(p.hi) : won(p.lo);
+    return '· 예상 요금: ' + amount + ' (' + base + ', 기본 요금' + (p.bbq ? ' · 바베큐 포함' : '') + ')';
+  }
+
+  function renderPrice(){
+    if (!priceRows || !priceTotal) return;
+    var p = calc();
+    var label = p.rec ? '객실 추천받기' : bk.room;
+    var roomVal = p.rec ? won(p.roomLo) + ' ~ ' + won(p.roomHi) : won(p.roomLo);
+    var html = '';
+    html += '<li><span>' + label + ' · ' + p.nights + '박</span><b>' + roomVal + '</b></li>';
+    if (p.bbq) html += '<li><span>바베큐 · ' + p.people + '인</span><b>' + won(p.bbq) + '</b></li>';
+    else html += '<li><span>바베큐 · 이용 안 함</span><b>0원</b></li>';
+    priceRows.innerHTML = html;
+    priceTotal.textContent = p.rec ? won(p.lo) + ' ~ ' + won(p.hi) : won(p.lo);
+    if (priceTag) priceTag.textContent = p.n > 0 ? p.n + '박 기준' : '1박 기준';
+    if (priceWarn){
+      if (p.info && p.people > p.info.cap){
+        priceWarn.hidden = false;
+        priceWarn.textContent = '기준 인원 ' + p.info.cap + '인보다 많아 추가 요금이 생길 수 있어요. 정확한 금액은 문의 때 안내드립니다.';
+      } else {
+        priceWarn.hidden = true;
+        priceWarn.textContent = '';
+      }
+    }
+  }
+
+  if (bk.in || bk.out) calShowDate(bk.in || bk.out);
 
   renderBooking();
 
