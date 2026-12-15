@@ -1057,8 +1057,8 @@ html[data-mood="night"] #toast{background:var(--forest-2);color:#11150F}
       localStorage.setItem(KEY_TOKEN, v);
       el('tokInput').value = '';
       renderToken();
-      toast('토큰을 이 브라우저에 저장했습니다.');
-      setBar('토큰 연결됨 — 저장 버튼을 누르면 바로 반영됩니다.', '');
+      toast('토큰을 이 브라우저에 저장했습니다. 이제 저장 버튼 한 번으로 반영됩니다.');
+      renderStatus();
     }catch(e){
       toast('이 브라우저에서는 저장이 막혀 있습니다.');
     }
