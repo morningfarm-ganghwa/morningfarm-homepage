@@ -280,6 +280,34 @@ html[data-mood="night"] .cover-logo .logo-night{display:block}
   font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);
 }
 
+/* ============ notice ============ */
+.notice{
+  display:flex;gap:clamp(10px,2.6vw,16px);align-items:flex-start;
+  margin:0 0 clamp(22px,4.5vw,34px);
+  padding:clamp(13px,3vw,18px) clamp(14px,3.4vw,20px);
+  border-radius:14px;
+  background:var(--paper-2);
+  border:1px solid var(--amber-soft);
+  border-left:3px solid var(--amber);
+  box-shadow:var(--shadow-sm);
+}
+.notice[hidden]{display:none}
+.notice-k{
+  flex:0 0 auto;padding-top:3px;
+  font-family:'JetBrains Mono',monospace;font-size:8.5px;
+  letter-spacing:.18em;color:var(--amber);text-transform:uppercase;
+}
+.notice-b{min-width:0}
+.notice-b b{
+  display:block;font-family:'Hahmlet',serif;font-size:clamp(14px,3.6vw,16px);
+  font-weight:600;letter-spacing:-.02em;color:var(--ink);line-height:1.45;
+}
+.notice-b p{
+  margin-top:4px;font-size:12.5px;line-height:1.7;color:var(--ink-2);
+  letter-spacing:-.01em;white-space:pre-line;
+}
+.notice-b p[hidden]{display:none}
+
 /* stay */
 .stay-grid{display:grid;gap:clamp(26px,5vw,48px)}
 .statement{max-width:56ch}
@@ -615,8 +643,8 @@ html.lb-open,html.lb-open body{overflow:hidden}
 }
 .cal-dow span:first-child{color:var(--amber)}
 .cal-day{
-  position:relative;display:grid;place-items:center;min-width:0;
-  height:39px;padding:0;border-radius:0;background:transparent;
+  position:relative;display:grid;place-items:start center;min-width:0;
+  height:48px;padding:3px 0 0;border-radius:0;background:transparent;
 }
 .cal-day .d{
   display:grid;place-items:center;
@@ -641,6 +669,32 @@ html.lb-open,html.lb-open body{overflow:hidden}
   background:var(--amber);
 }
 .cal-day.is-today.is-in::after,.cal-day.is-today.is-out::after{display:none}
+.cal-day.is-today.is-closed::after{display:none}
+/* 예약 마감 (관리자 설정 반영) */
+.cal-day.is-closed .d{
+  background:color-mix(in srgb,#B4462F 13%,transparent);
+  color:#A6402C;text-decoration:line-through;text-decoration-thickness:1px;
+}
+.cal-day.is-closed.sun .d{color:#A6402C}
+.cal-day .m{
+  position:absolute;left:0;right:0;bottom:0;text-align:center;
+  font-family:'JetBrains Mono',monospace;font-size:7px;line-height:1;
+  letter-spacing:.02em;color:#A6402C;
+}
+.cal-day .dot-other{
+  position:absolute;top:5px;right:5px;width:4px;height:4px;border-radius:50%;
+  background:var(--ink-3);opacity:.6;
+}
+html[data-mood="night"] .cal-day.is-closed .d{background:color-mix(in srgb,#E0856C 18%,transparent);color:#E8A38C}
+html[data-mood="night"] .cal-day .m{color:#E8A38C}
+.cal-note{
+  margin-top:8px;padding:7px 10px;border-radius:9px;
+  background:color-mix(in srgb,#B4462F 9%,transparent);
+  font-size:11px;line-height:1.6;color:#A6402C;letter-spacing:-.01em;
+}
+html[data-mood="night"] .cal-note{color:#E8A38C}
+.cal-note[hidden]{display:none}
+.cal-foot .lg-closed i{width:9px;height:9px;border-radius:50%;background:color-mix(in srgb,#B4462F 24%,transparent);box-shadow:inset 0 0 0 1px #B4462F}
 .cal-foot{
   display:flex;flex-wrap:wrap;align-items:center;gap:5px 11px;
   margin-top:9px;padding-top:9px;border-top:1px dashed var(--rule);
@@ -1019,6 +1073,15 @@ html.lb-open,html.lb-open body{overflow:hidden}
   <!-- ================= 01 stay ================= -->
   <section class="sec" id="stay">
     <div class="wrap">
+      <!-- 공지 배너: 관리자 미니앱에서 켜고 끕니다 (ADMIN_CONFIG.notice) -->
+      <aside class="notice" id="noticeWrap" hidden aria-label="펜션 공지사항">
+        <span class="notice-k">Notice</span>
+        <div class="notice-b">
+          <b id="noticeTitle"></b>
+          <p id="noticeText"></p>
+        </div>
+      </aside>
+
       <div class="sec-head">
         <span class="idx">01</span>
         <h2>머무는 방식</h2>
@@ -1036,7 +1099,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
         <dl class="spec">
           <div><dt>객실</dt><dd>밤의풍경 · 들꽃향기 · 아침고요 · 하늘지기<small>커플 3실 + 가족 1실 · 전 객실 스마트 TV · 개별 Wi-Fi</small></dd></div>
           <div><dt>공간</dt><dd>정원 · 개별 바베큐 · 실외 수영장<small>수영장은 6월 15일~10월 둘째 주, 오후 8시까지</small></dd></div>
-          <div><dt>요금</dt><dd>밤의풍경 130,000원~<small>2인 기준 · 날짜에 따라 다름</small></dd></div>
+          <div><dt>요금</dt><dd><span data-price-min-room>밤의풍경</span> <span data-price-min>130,000</span>원~<small>2인 기준 · 날짜에 따라 다름</small></dd></div>
           <div><dt>입·퇴실</dt><dd>체크인 15:00 / 체크아웃 11:00</dd></div>
           <div><dt>위치</dt><dd>강화군 화도면 해안남로 1874</dd></div>
           <div><dt>문의</dt><dd><a href="tel:01042770381">010-4277-0381</a><small>전화 · 문자 모두 환영해요</small></dd></div>
@@ -1065,7 +1128,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
             <div class="room-top">
               <span class="room-k">Room 01</span>
               <h3>밤의풍경</h3>
-              <span class="room-price">130,000<small>원~</small></span>
+              <span class="room-price" data-room-price="밤의풍경">130,000<small>원~</small></span>
             </div>
             <dl class="room-facts">
               <dt>인원</dt><dd>기준 2인 · 최대 2인</dd>
@@ -1097,7 +1160,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
             <div class="room-top">
               <span class="room-k">Room 02</span>
               <h3>들꽃향기</h3>
-              <span class="room-price">150,000<small>원~</small></span>
+              <span class="room-price" data-room-price="들꽃향기">150,000<small>원~</small></span>
             </div>
             <dl class="room-facts">
               <dt>인원</dt><dd>기준 2인 · 최대 4인</dd>
@@ -1129,7 +1192,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
             <div class="room-top">
               <span class="room-k">Room 03</span>
               <h3>아침고요</h3>
-              <span class="room-price">150,000<small>원~</small></span>
+              <span class="room-price" data-room-price="아침고요">150,000<small>원~</small></span>
             </div>
             <dl class="room-facts">
               <dt>인원</dt><dd>기준 2인 · 최대 4인</dd>
@@ -1161,7 +1224,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
             <div class="room-top">
               <span class="room-k">Room 04</span>
               <h3>하늘지기</h3>
-              <span class="room-price">170,000<small>원~</small></span>
+              <span class="room-price" data-room-price="하늘지기">170,000<small>원~</small></span>
             </div>
             <dl class="room-facts">
               <dt>인원</dt><dd>기준 4인 · 최대 4인</dd>
@@ -1253,7 +1316,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
             </svg>
           </div>
           <div class="space-body"><h3>개별 바베큐</h3><span>Barbecue</span></div>
-          <p>객실별로 따로 쓰는 바베큐 자리. 숯+그릴 3인 이상 30,000원 · 2인 이하 20,000원입니다.</p>
+          <p>객실별로 따로 쓰는 바베큐 자리. 숯+그릴 3인 이상 <span data-bbq3>30,000</span>원 · 2인 이하 <span data-bbq2>20,000</span>원입니다.</p>
         </article>
 
         <article class="space">
@@ -1687,7 +1750,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
       </div>
 
       <div class="bk">
-        <p class="bk-lede">달력에서 날짜를 누르면 예상 요금과 문의 문구가 바로 만들어져요. 문자로 보내거나, 복사해서 전화로 말씀하셔도 됩니다. 바베큐는 숯+그릴 3인 이상 30,000원 · 2인 이하 20,000원이에요.</p>
+        <p class="bk-lede">달력에서 날짜를 누르면 예상 요금과 문의 문구가 바로 만들어져요. 문자로 보내거나, 복사해서 전화로 말씀하셔도 됩니다. 바베큐는 숯+그릴 3인 이상 <span data-bbq3>30,000</span>원 · 2인 이하 <span data-bbq2>20,000</span>원이에요.</p>
 
         <div class="bk-form">
           <div class="cal" id="cal" role="group" aria-label="예약 달력">
@@ -1705,8 +1768,10 @@ html.lb-open,html.lb-open body{overflow:hidden}
             <p class="cal-foot">
               <span class="lg lg-in"><i></i>체크인</span>
               <span class="lg lg-out"><i></i>체크아웃</span>
+              <span class="lg lg-closed"><i></i>마감</span>
               <span class="cal-sel" id="calSel">날짜를 눌러 주세요</span>
             </p>
+            <p class="cal-note" id="calNote" hidden></p>
           </div>
 
           <div class="dates">
@@ -1770,7 +1835,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
             <b id="priceTotal">130,000원</b>
           </div>
           <p class="price-warn" id="priceWarn" hidden></p>
-          <p class="price-note">위 금액은 기본 요금(2026-12-12 야놀자 조회 기준)이며, 주말·성수기·할인 적용에 따라 달라질 수 있어요. 정확한 날짜별 요금과 빈방 여부는 야놀자 실시간 예약이나 전화(010-4277-0381)로 확인하실 수 있습니다.</p>
+          <p class="price-note">위 금액은 기본 요금이며, 주말·성수기·할인 적용에 따라 달라질 수 있어요. 정확한 날짜별 요금과 빈방 여부는 야놀자 실시간 예약이나 전화(010-4277-0381)로 확인하실 수 있습니다.</p>
         </div>
 
         <div class="preview">
@@ -1872,6 +1937,94 @@ html.lb-open,html.lb-open body{overflow:hidden}
 <script>
 (function(){
   'use strict';
+
+  /* ================= 관리자 설정 (ADMIN_CONFIG) =================
+     '농부의아침 관리자' 미니앱에서 고친 값이 이 한 곳에 모입니다.
+       notice      — 공지 배너 (enabled가 true일 때만 표시)
+       prices      — 객실 1박 기본 요금(원) + 바베큐 요금 (bbq2 2인 이하 / bbq3 3인 이상)
+       closedDates — 객실별 예약 마감 날짜 'YYYY-MM-DD'
+     이 객체만 고치면 객실 카드 가격 · 02 공간 바베큐 설명 · #booking 예약 달력 · 예상 요금 계산기에 함께 반영됩니다. */
+  var ADMIN_CONFIG = {
+    notice: { enabled: false, title: '', text: '' },
+    prices: {
+      '밤의풍경': 130000,
+      '들꽃향기': 150000,
+      '아침고요': 150000,
+      '하늘지기': 170000,
+      bbq2: 20000,
+      bbq3: 30000
+    },
+    closedDates: {
+      '밤의풍경': [],
+      '들꽃향기': [],
+      '아침고요': [],
+      '하늘지기': []
+    }
+  };
+
+  var DEFAULT_ROOM_PRICE = {'밤의풍경':130000, '들꽃향기':150000, '아침고요':150000, '하늘지기':170000};
+  var ROOM_KEYS = ['밤의풍경', '들꽃향기', '아침고요', '하늘지기'];
+
+  function adminMoney(n){
+    n = Math.round(Number(n) || 0);
+    return n.toLocaleString('ko-KR');
+  }
+  function adminRoomPrice(room){
+    var p = ADMIN_CONFIG.prices || {};
+    var v = p[room];
+    if (typeof v !== 'number' || !(v > 0)) v = DEFAULT_ROOM_PRICE[room];
+    return v || 0;
+  }
+  function adminBbq(people){
+    var p = ADMIN_CONFIG.prices || {};
+    var v = (people >= 3) ? p.bbq3 : p.bbq2;
+    if (typeof v !== 'number' || v < 0) v = (people >= 3) ? 30000 : 20000;
+    return v;
+  }
+  function setAdminText(sel, text){
+    [].slice.call(document.querySelectorAll(sel)).forEach(function(el){ el.textContent = text; });
+  }
+
+  function applyAdminConfig(){
+    /* 공지 배너 */
+    var n = ADMIN_CONFIG.notice || {};
+    var noticeWrap = document.getElementById('noticeWrap');
+    var noticeTitle = String(n.title || '').trim();
+    var noticeBody = String(n.text || '').trim();
+    if (noticeWrap){
+      var showNotice = !!n.enabled && !!(noticeTitle || noticeBody);
+      noticeWrap.hidden = !showNotice;
+      var tEl = document.getElementById('noticeTitle');
+      var bEl = document.getElementById('noticeText');
+      if (showNotice){
+        if (tEl) tEl.textContent = noticeTitle || '공지사항';
+        if (bEl){ bEl.textContent = noticeBody; bEl.hidden = !noticeBody; }
+      }
+    }
+
+    /* 객실 카드 가격 */
+    [].slice.call(document.querySelectorAll('[data-room-price]')).forEach(function(el){
+      var v = adminRoomPrice(el.getAttribute('data-room-price'));
+      if (v) el.innerHTML = adminMoney(v) + '<small>원~</small>';
+    });
+
+    /* 01 요금 줄의 최저가 */
+    var minRoom = ROOM_KEYS[0], minVal = adminRoomPrice(ROOM_KEYS[0]);
+    ROOM_KEYS.forEach(function(r){
+      var v = adminRoomPrice(r);
+      if (v && (minVal === 0 || v < minVal)){ minVal = v; minRoom = r; }
+    });
+    if (minVal){
+      setAdminText('[data-price-min]', adminMoney(minVal));
+      setAdminText('[data-price-min-room]', minRoom);
+    }
+
+    /* 바베큐 요금 설명 */
+    setAdminText('[data-bbq2]', adminMoney(adminBbq(2)));
+    setAdminText('[data-bbq3]', adminMoney(adminBbq(3)));
+  }
+
+  applyAdminConfig();
 
   /* ---------------- mood ---------------- */
   var root = document.documentElement;
@@ -2045,14 +2198,26 @@ html.lb-open,html.lb-open body{overflow:hidden}
   }
 
   if (cin) cin.addEventListener('change', function(){
-    bk.in = cleanDate(cin.value);
+    var vIn = cleanDate(cin.value);
+    if (vIn && closedSetFor(bk.room)[vIn]){
+      cin.value = '';
+      showCalNote(shortDate(vIn) + ' · ' + (ROOMS[bk.room] ? '‘' + bk.room + '’' : '모든 객실') + ' 예약이 마감된 날이에요. 다른 날짜를 골라 주세요.');
+      return;
+    }
+    bk.in = vIn;
     if (cin.value && !bk.in) cin.value = '';
     if (bk.out && nights() <= 0) bk.out = '';
     calShowDate(bk.in || bk.out);
     saveDraft(); renderBooking();
   });
   if (cout) cout.addEventListener('change', function(){
-    bk.out = cleanDate(cout.value);
+    var vOut = cleanDate(cout.value);
+    if (vOut && closedSetFor(bk.room)[vOut]){
+      cout.value = '';
+      showCalNote(shortDate(vOut) + ' · ' + (ROOMS[bk.room] ? '‘' + bk.room + '’' : '모든 객실') + ' 예약이 마감된 날이에요. 다른 날짜를 골라 주세요.');
+      return;
+    }
+    bk.out = vOut;
     if (cout.value && !bk.out) cout.value = '';
     calShowDate(bk.out || bk.in);
     saveDraft(); renderBooking();
@@ -2075,7 +2240,12 @@ html.lb-open,html.lb-open body{overflow:hidden}
   [].slice.call(document.querySelectorAll('[data-room]')).forEach(function(btn){
     btn.addEventListener('click', function(){
       bk.room = btn.getAttribute('data-room');
+      var cm = closedSetFor(bk.room);
+      var cleared = false;
+      if (bk.in && cm[bk.in]){ bk.in = ''; bk.out = ''; cleared = true; }
+      else if (bk.out && cm[bk.out]){ bk.out = ''; cleared = true; }
       saveDraft(); renderBooking();
+      if (cleared) showCalNote('바꾸신 객실은 고른 날짜가 마감이라 날짜를 비웠어요. 다시 골라 주세요.');
     });
   });
   [].slice.call(document.querySelectorAll('[data-bbq]')).forEach(function(btn){
@@ -2160,13 +2330,60 @@ html.lb-open,html.lb-open body{overflow:hidden}
   var priceTag = document.getElementById('priceTag');
   var priceWarn = document.getElementById('priceWarn');
 
+  /* 객실 정보 — 요금은 ADMIN_CONFIG.prices에서 가져옵니다 */
   var ROOMS = {
-    '밤의풍경': {price:130000, cap:2},
-    '들꽃향기': {price:150000, cap:2},
-    '아침고요': {price:150000, cap:2},
-    '하늘지기': {price:170000, cap:4}
+    '밤의풍경': {price:adminRoomPrice('밤의풍경'), cap:2},
+    '들꽃향기': {price:adminRoomPrice('들꽃향기'), cap:2},
+    '아침고요': {price:adminRoomPrice('아침고요'), cap:2},
+    '하늘지기': {price:adminRoomPrice('하늘지기'), cap:4}
   };
-  var PRICE_MIN = 130000, PRICE_MAX = 170000;
+  var PRICE_MIN = 0, PRICE_MAX = 0;
+  ROOM_KEYS.forEach(function(r){
+    var v = ROOMS[r].price;
+    if (!v) return;
+    if (!PRICE_MIN || v < PRICE_MIN) PRICE_MIN = v;
+    if (v > PRICE_MAX) PRICE_MAX = v;
+  });
+  if (!PRICE_MIN) PRICE_MIN = 130000;
+  if (!PRICE_MAX) PRICE_MAX = PRICE_MIN;
+
+  /* 예약 마감 — ADMIN_CONFIG.closedDates 기준.
+     특정 객실을 골랐으면 그 방의 마감일, '객실 추천받기'면 4실 모두 마감인 날만 마감 */
+  function closedSetFor(room){
+    var cd = ADMIN_CONFIG.closedDates || {};
+    var out = {};
+    if (ROOMS[room]){
+      (cd[room] || []).forEach(function(d){ if (d) out[d] = 1; });
+      return out;
+    }
+    var lists = ROOM_KEYS.map(function(r){ return cd[r] || []; });
+    (lists[0] || []).forEach(function(d){
+      if (!d) return;
+      var all = true;
+      for (var k = 1; k < lists.length; k++){
+        if (lists[k].indexOf(d) === -1){ all = false; break; }
+      }
+      if (all) out[d] = 1;
+    });
+    return out;
+  }
+  function closedCountOn(key){
+    var cd = ADMIN_CONFIG.closedDates || {};
+    var c = 0;
+    for (var i = 0; i < ROOM_KEYS.length; i++){
+      if ((cd[ROOM_KEYS[i]] || []).indexOf(key) !== -1) c++;
+    }
+    return c;
+  }
+  function anyOtherClosedOn(key, room){
+    var cd = ADMIN_CONFIG.closedDates || {};
+    for (var i = 0; i < ROOM_KEYS.length; i++){
+      var r = ROOM_KEYS[i];
+      if (r === room) continue;
+      if ((cd[r] || []).indexOf(key) !== -1) return true;
+    }
+    return false;
+  }
 
   var todayDate = new Date(today + 'T00:00:00');
   var todayIdx = todayDate.getFullYear() * 12 + todayDate.getMonth();
@@ -2199,6 +2416,8 @@ html.lb-open,html.lb-open body{overflow:hidden}
     var daysInMonth = new Date(calY, calM + 1, 0).getDate();
     var cells = [];
     var i, key, cls;
+    var closedMap = closedSetFor(bk.room);
+    var allMode = !ROOMS[bk.room];
     for (i = 0; i < firstDow; i++){
       cells.push('<span class="cal-day is-blank" aria-hidden="true"></span>');
     }
@@ -2208,6 +2427,8 @@ html.lb-open,html.lb-open body{overflow:hidden}
       cls = 'cal-day';
       if (dObj.getDay() === 0) cls += ' sun';
       if (key === today) cls += ' is-today';
+      var closed = !!closedMap[key];
+      if (closed) cls += ' is-closed';
       var isIn = !!bk.in && key === bk.in;
       var isOut = !!bk.out && key === bk.out;
       var isMid = !!bk.in && !!bk.out && key > bk.in && key < bk.out;
@@ -2221,11 +2442,20 @@ html.lb-open,html.lb-open body{overflow:hidden}
       if (isIn) cls += ' is-in';
       if (isOut) cls += ' is-out';
       var past = key < today;
+      /* 다른 객실(또는 일부 객실)에 마감이 걸린 날 — 작은 점 */
+      var dot = '';
+      if (!closed){
+        var otherClosed = allMode ? (closedCountOn(key) > 0) : anyOtherClosedOn(key, bk.room);
+        if (otherClosed) dot = '<span class="dot-other" aria-hidden="true"></span>';
+      }
       cells.push('<button type="button" class="' + cls + '" data-d="' + key + '"' +
         (past ? ' disabled' : '') +
         ' aria-label="' + (calM + 1) + '월 ' + i + '일' +
-        (isIn ? ' 체크인' : '') + (isOut ? ' 체크아웃' : '') + '">' +
-        '<span class="d">' + i + '</span></button>');
+        (isIn ? ' 체크인' : '') + (isOut ? ' 체크아웃' : '') +
+        (closed ? ' 예약 마감' : '') + '">' +
+        '<span class="d">' + i + '</span>' +
+        (closed ? '<span class="m" aria-hidden="true">마감</span>' : '') + dot +
+        '</button>');
     }
     calGrid.innerHTML = cells.join('');
     if (calTitle) calTitle.textContent = calY + '년 ' + (calM + 1) + '월';
@@ -2239,8 +2469,22 @@ html.lb-open,html.lb-open body{overflow:hidden}
     }
   }
 
+  var calNote = document.getElementById('calNote');
+  var calNoteTimer = null;
+  function showCalNote(text){
+    if (!calNote) return;
+    calNote.hidden = false;
+    calNote.textContent = text;
+    if (calNoteTimer) clearTimeout(calNoteTimer);
+    calNoteTimer = setTimeout(function(){ calNote.hidden = true; }, 4200);
+  }
+
   function pickDay(key){
     if (!key || key < today) return;
+    if (closedSetFor(bk.room)[key]){
+      showCalNote(shortDate(key) + ' · ' + (ROOMS[bk.room] ? '‘' + bk.room + '’' : '모든 객실') + ' 예약이 마감된 날이에요. 다른 날짜를 골라 주세요.');
+      return;
+    }
     if (!bk.in || bk.out || key <= bk.in){
       bk.in = key;
       bk.out = '';
@@ -2280,7 +2524,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
     var rec = !info;
     var roomLo = (rec ? PRICE_MIN : info.price) * nightsUsed;
     var roomHi = (rec ? PRICE_MAX : info.price) * nightsUsed;
-    var bbq = bk.bbq ? (people >= 3 ? 30000 : 20000) : 0;
+    var bbq = bk.bbq ? adminBbq(people) : 0;
     return {
       n: n, nights: nightsUsed, people: people, rec: rec, info: info,
       roomLo: roomLo, roomHi: roomHi, bbq: bbq,
