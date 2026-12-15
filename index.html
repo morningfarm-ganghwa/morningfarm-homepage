@@ -1939,11 +1939,14 @@ html[data-mood="night"] .cal-note{color:#E8A38C}
   'use strict';
 
   /* ================= 관리자 설정 (ADMIN_CONFIG) =================
-     '농부의아침 관리자' 미니앱에서 고친 값이 이 한 곳에 모입니다.
+     아래 값은 내장 기본값입니다. 웹(https://morning-farm.co.kr/)에서는 페이지를 열 때
+     같은 폴더의 admin-config.json 을 먼저 불러와 이 값을 덮어씁니다.
+     관리자 페이지(https://morning-farm.co.kr/admin/)에서 저장한 내용이 그 파일에 들어갑니다.
        notice      — 공지 배너 (enabled가 true일 때만 표시)
        prices      — 객실 1박 기본 요금(원) + 바베큐 요금 (bbq2 2인 이하 / bbq3 3인 이상)
        closedDates — 객실별 예약 마감 날짜 'YYYY-MM-DD'
-     이 객체만 고치면 객실 카드 가격 · 02 공간 바베큐 설명 · #booking 예약 달력 · 예상 요금 계산기에 함께 반영됩니다. */
+     이 객체만 고치면 객실 카드 가격 · 02 공간 바베큐 설명 · #booking 예약 달력 · 예상 요금 계산기에 함께 반영됩니다.
+     (미니앱처럼 인터넷이 막힌 곳에서는 fetch가 실패하고 내장 기본값을 그대로 씁니다.) */
   var ADMIN_CONFIG = {
     notice: { enabled: false, title: '', text: '' },
     prices: {
@@ -2760,6 +2763,96 @@ html[data-mood="night"] .cal-note{color:#E8A38C}
     lyBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     lyBtn.textContent = open ? '가사 접기' : '가사 보기';
   });
+
+  /* ---------------- 웹에서 admin-config.json 불러오기 ----------------
+     관리자 페이지(https://morning-farm.co.kr/admin/)가 저장한 설정을 읽어
+     공지 배너 · 객실/바베큐 요금 · 예약 달력 · 예상 요금 · 보낼 문구에 다시 반영합니다.
+     인터넷이 막힌 미니앱 안에서는 조용히 실패하고 위 내장 ADMIN_CONFIG를 그대로 씁니다. */
+  var ADMIN_CONFIG_URL = 'admin-config.json';
+
+  function isIsoDay(v){
+    return typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
+  }
+
+  function mergeAdminConfig(cfg){
+    if (!cfg || typeof cfg !== 'object') return false;
+    var changed = false;
+
+    if (cfg.notice && typeof cfg.notice === 'object'){
+      var n = cfg.notice;
+      ADMIN_CONFIG.notice = {
+        enabled: !!n.enabled,
+        title: String(n.title == null ? '' : n.title).slice(0, 80),
+        text: String(n.text == null ? '' : n.text).slice(0, 400)
+      };
+      changed = true;
+    }
+
+    if (cfg.prices && typeof cfg.prices === 'object'){
+      var p = ADMIN_CONFIG.prices || (ADMIN_CONFIG.prices = {});
+      var keys = ROOM_KEYS.concat(['bbq2', 'bbq3']);
+      keys.forEach(function(k){
+        var v = cfg.prices[k];
+        if (typeof v === 'string' && /^\s*\d+\s*$/.test(v)) v = Number(v);
+        if (typeof v === 'number' && isFinite(v) && v >= 0){
+          p[k] = Math.round(v);
+          changed = true;
+        }
+      });
+    }
+
+    if (cfg.closedDates && typeof cfg.closedDates === 'object'){
+      var cd = ADMIN_CONFIG.closedDates || (ADMIN_CONFIG.closedDates = {});
+      ROOM_KEYS.forEach(function(r){
+        var arr = cfg.closedDates[r];
+        if (Object.prototype.toString.call(arr) !== '[object Array]') return;
+        var seen = {}, out = [];
+        arr.forEach(function(d){
+          if (!isIsoDay(d) || seen[d]) return;
+          seen[d] = 1; out.push(d);
+        });
+        cd[r] = out.sort();
+        changed = true;
+      });
+    }
+
+    if (!changed) return false;
+
+    /* 객실 요금 · 최저/최고가 다시 계산 */
+    ROOM_KEYS.forEach(function(r){ ROOMS[r].price = adminRoomPrice(r); });
+    PRICE_MIN = 0; PRICE_MAX = 0;
+    ROOM_KEYS.forEach(function(r){
+      var v = ROOMS[r].price;
+      if (!v) return;
+      if (!PRICE_MIN || v < PRICE_MIN) PRICE_MIN = v;
+      if (v > PRICE_MAX) PRICE_MAX = v;
+    });
+    if (!PRICE_MIN) PRICE_MIN = 130000;
+    if (!PRICE_MAX) PRICE_MAX = PRICE_MIN;
+
+    /* 공지 배너 · 가격 표시 · 달력 · 계산기 · 보낼 문구 다시 그리기 */
+    applyAdminConfig();
+    if (bk.in || bk.out){
+      var cm = closedSetFor(bk.room);
+      if (bk.in && cm[bk.in]) bk.in = '';
+      if (bk.out && cm[bk.out]) bk.out = '';
+      if (bk.in && bk.out && nights() <= 0) bk.out = '';
+    }
+    renderBooking();
+    return true;
+  }
+
+  function loadAdminConfigFromWeb(){
+    if (!/^https?:$/.test(location.protocol)) return;
+    if (typeof fetch !== 'function') return;
+    try{
+      fetch(ADMIN_CONFIG_URL + '?t=' + Date.now(), {cache: 'no-store'})
+        .then(function(res){ return (res && res.ok) ? res.json() : null; })
+        .then(function(cfg){ mergeAdminConfig(cfg); })
+        .catch(function(){ /* 미니앱 오프라인 등 — 내장 기본값 유지 */ });
+    }catch(e){}
+  }
+  loadAdminConfigFromWeb();
 })();
 </script>
 <script>
