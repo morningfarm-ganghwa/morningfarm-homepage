@@ -1931,8 +1931,8 @@ html.lb-open,html.lb-open body{overflow:hidden}
     if (raw){
       var saved = JSON.parse(raw);
       if (saved && typeof saved === 'object'){
-        bk.in = saved.in || '';
-        bk.out = saved.out || '';
+        bk.in = cleanDate(saved.in || '');
+        bk.out = cleanDate(saved.out || '');
         bk.adults = saved.adults || 2;
         bk.children = saved.children || 0;
         bk.room = (saved.room === '상관없음' ? '객실 추천받기' : (saved.room || '밤의풍경'));
@@ -1953,6 +1953,12 @@ html.lb-open,html.lb-open body{overflow:hidden}
   var dateHint = document.getElementById('dateHint');
 
   function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function cleanDate(v){
+    var d = parseDay(v);
+    if (!d) return '';
+    var y = d.getFullYear();
+    return (y >= 1000 && y <= 9999) ? v : '';
+  }
   function todayStr(){
     var t = new Date();
     return t.getFullYear() + '-' + pad2(t.getMonth() + 1) + '-' + pad2(t.getDate());
@@ -2037,13 +2043,15 @@ html.lb-open,html.lb-open body{overflow:hidden}
   }
 
   if (cin) cin.addEventListener('change', function(){
-    bk.in = cin.value;
+    bk.in = cleanDate(cin.value);
+    if (cin.value && !bk.in) cin.value = '';
     if (bk.out && nights() <= 0) bk.out = '';
     calShowDate(bk.in || bk.out);
     saveDraft(); renderBooking();
   });
   if (cout) cout.addEventListener('change', function(){
-    bk.out = cout.value;
+    bk.out = cleanDate(cout.value);
+    if (cout.value && !bk.out) cout.value = '';
     calShowDate(bk.out || bk.in);
     saveDraft(); renderBooking();
   });
