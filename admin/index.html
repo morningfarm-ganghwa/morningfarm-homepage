@@ -325,6 +325,46 @@ pre.json{
   .cell{min-height:42px}
 }
 
+/* ===== 직거래 장터 ===== */
+.mk-item{
+  border:1px solid var(--rule-soft);border-radius:16px;background:var(--paper);
+  padding:12px 13px 14px;margin-bottom:11px;
+}
+.mk-item:last-of-type{margin-bottom:14px}
+.mk-item-h{display:flex;align-items:center;gap:7px;margin-bottom:11px;min-width:0}
+.mk-item-h .nm{
+  font-size:12.5px;font-weight:700;min-width:0;flex:1;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.mk-item-h .ord{display:flex;gap:5px;flex:0 0 auto}
+.mk-item-h .ord button,.mk-item-h .del{
+  width:30px;height:30px;border-radius:9px;border:1px solid var(--rule);
+  background:var(--paper-2);display:grid;place-items:center;
+  font-size:12px;line-height:1;color:var(--ink-2);
+}
+.mk-item-h .ord button:disabled{opacity:.3;pointer-events:none}
+.mk-item-h .del{color:#A6402C;border-color:color-mix(in srgb,#B4462F 28%,transparent)}
+.mk-item-h .del.armed{background:#B4462F;color:#FFF6F1;border-color:#B4462F;width:auto;padding:0 9px;font-size:11px;font-weight:700}
+.mk-g2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.mk-g2 + .mk-g2,.mk-f + .mk-g2,.mk-g2 + .mk-f,.mk-f + .mk-f{margin-top:9px}
+.mk-f{display:grid;gap:4px;min-width:0}
+.mk-f > span{font-size:10.5px;font-weight:600;color:var(--ink-3);letter-spacing:-.01em}
+.mk-f input,.mk-f select,.mk-f textarea{
+  width:100%;min-width:0;border:1px solid var(--rule);background:var(--paper-2);
+  border-radius:10px;padding:9px 10px;font-family:inherit;font-size:13px;
+  color:var(--ink);min-height:38px;letter-spacing:-.01em;
+}
+.mk-f textarea{min-height:56px;resize:vertical;line-height:1.55}
+.mk-f input:focus,.mk-f select:focus,.mk-f textarea:focus{
+  outline:none;border-color:var(--forest-2);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--forest-2) 16%,transparent);
+}
+.mk-add{display:flex;width:100%;justify-content:center;padding:12px 10px;border-style:dashed}
+.mk-hint{margin-top:9px;font-size:11px;line-height:1.65;color:var(--ink-3)}
+@media (max-width:460px){
+  .mk-g2{grid-template-columns:1fr}
+}
+
 /* 토스트 */
 #toast{
   position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
@@ -472,9 +512,18 @@ html[data-mood="night"] #toast{background:var(--forest-2);color:#11150F}
       </div>
     </section>
 
-    <!-- 04 저장 -->
+    <!-- 04 직거래 장터 -->
+    <section class="card" id="sec-market">
+      <div class="card-h"><span class="num">04</span><h2>직거래 장터</h2><span class="aside" id="mkCount"></span></div>
+      <p class="desc">홈페이지 ‘직거래 장터’에 나오는 품목입니다. 가격·상태를 고치거나, 품목을 더하고 지우고 순서를 바꿀 수 있어요. 저장하면 홈페이지 카드와 주문 계산기에 그대로 반영됩니다.</p>
+      <div id="mkList"></div>
+      <button class="btn small mk-add" id="mkAdd" type="button">+ 새 품목 추가</button>
+      <p class="mk-hint">사진은 홈페이지 폴더에 올린 파일 이름(예: <b>market-rice.jpg</b>)을 적으면 됩니다. 비워 두면 홈페이지에 ‘사진 준비중’ 자리가 나옵니다.</p>
+    </section>
+
+    <!-- 05 저장 -->
     <section class="card" id="sec-save">
-      <div class="card-h"><span class="num">04</span><h2>저장 · 반영</h2></div>
+      <div class="card-h"><span class="num">05</span><h2>저장 · 반영</h2></div>
       <p class="desc">아래 두 방법 중 하나면 됩니다. 토큰을 연결하면 버튼 한 번으로 홈페이지에 바로 올라갑니다.</p>
 
       <details id="tokPanel">
@@ -573,7 +622,61 @@ html[data-mood="night"] #toast{background:var(--forest-2);color:#11150F}
     return {
       notice: {enabled:false, title:'', text:''},
       prices: {'밤의풍경':130000, '들꽃향기':150000, '아침고요':150000, '하늘지기':170000, bbq2:20000, bbq3:30000},
-      closedDates: {'밤의풍경':[], '들꽃향기':[], '아침고요':[], '하늘지기':[]}
+      closedDates: {'밤의풍경':[], '들꽃향기':[], '아침고요':[], '하늘지기':[]},
+      market: defaultMarket()
+    };
+  }
+
+  /* ---- 직거래 장터 품목 ---- */
+  var MK_STATUS = ['판매중', '품절', '준비중'];
+  function mkTxt(v, max){ return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, max); }
+  function mkNum(v){
+    if (typeof v === 'string') v = Number(v.replace(/[^0-9]/g, ''));
+    if (typeof v !== 'number' || !isFinite(v) || v < 0) return 0;
+    return Math.round(v);
+  }
+  function mkEsc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function defaultMarket(){
+    return { products: [
+      {
+        id: 'rice-10kg', name: '강화 교동섬쌀 10kg',
+        sub: '삼광 단일품종 · 상등급 · 2026.11.19 도정 (유현영농조합법인 유현정미소)',
+        unit: '포', status: '판매중', price_delivery: 43000, price_pickup: 38000,
+        note: '2026년 햅쌀을 유현정미소에서 도정해 보내드립니다. 파손되지 않도록 안전하게 포장해 발송해요.',
+        image: 'market-rice.jpg', detail: 'market-rice-detail.jpg'
+      },
+      {
+        id: 'sweet-10kg', name: '강화 속노랑 고구마 10kg',
+        sub: '황토밭에서 해풍 맞고 자란 호박고구마 · 10kg 상자',
+        unit: '상자', status: '판매중', price_delivery: 43000, price_pickup: 38000,
+        note: '10kg 43,000원(택배비 5,000원 선불 포함). 펜션에서 직접 받으시면 38,000원이에요.',
+        image: 'market-sweet.jpg', detail: 'market-sweet-detail.jpg'
+      }
+    ] };
+  }
+  function normProduct(raw, i){
+    if (!raw || typeof raw !== 'object') return null;
+    var name = mkTxt(raw.name, 60);
+    if (!name) return null;
+    var st = mkTxt(raw.status, 6);
+    if (MK_STATUS.indexOf(st) === -1) st = '판매중';
+    var id = String(raw.id == null ? '' : raw.id).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+    if (!id) id = 'p' + Date.now().toString(36) + (i || 0);
+    return {
+      id: id,
+      name: name,
+      sub: mkTxt(raw.sub, 90),
+      unit: mkTxt(raw.unit, 8) || '개',
+      status: st,
+      price_delivery: mkNum(raw.price_delivery),
+      price_pickup: mkNum(raw.price_pickup),
+      note: mkTxt(raw.note, 220),
+      image: String(raw.image == null ? '' : raw.image).trim().slice(0, 200),
+      detail: String(raw.detail == null ? '' : raw.detail).trim().slice(0, 200)
     };
   }
 
@@ -602,6 +705,16 @@ html[data-mood="night"] #toast{background:var(--forest-2);color:#11150F}
     Object.keys(base.prices).forEach(function(k){ base.prices[k] = toNum(p[k], base.prices[k]); });
     var cd = (raw.closedDates && typeof raw.closedDates === 'object') ? raw.closedDates : {};
     ROOM_KEYS.forEach(function(r){ base.closedDates[r] = uniqDays(cd[r]); });
+    if (raw.market && typeof raw.market === 'object' && Object.prototype.toString.call(raw.market.products) === '[object Array]'){
+      var arr = [];
+      raw.market.products.forEach(function(p, i){
+        var q = normProduct(p, i);
+        if (q) arr.push(q);
+      });
+      base.market = { products: arr };
+    } else {
+      base.market = defaultMarket();
+    }
     return base;
   }
 
@@ -709,7 +822,7 @@ html[data-mood="night"] #toast{background:var(--forest-2);color:#11150F}
 
   /* ================= 렌더 ================= */
   function bodyObj(){
-    if (!state.cfg) return {notice:{enabled:false, title:'', text:''}, prices:{}, closedDates:{}};
+    if (!state.cfg) return {notice:{enabled:false, title:'', text:''}, prices:{}, closedDates:{}, market:{products:[]}};
     var cd = {};
     ROOM_KEYS.forEach(function(r){ cd[r] = uniqDays(state.cfg.closedDates[r]); });
     return {
@@ -719,7 +832,21 @@ html[data-mood="night"] #toast{background:var(--forest-2);color:#11150F}
         Object.keys(state.cfg.prices).forEach(function(k){ p[k] = Math.round(Number(state.cfg.prices[k]) || 0); });
         return p;
       })(),
-      closedDates: cd
+      closedDates: cd,
+      market: {products: (state.cfg.market.products || []).map(function(p){
+        return {
+          id: String(p.id || ''),
+          name: String(p.name || ''),
+          sub: String(p.sub || ''),
+          unit: String(p.unit || ''),
+          status: String(p.status || '판매중'),
+          price_delivery: Math.round(Number(p.price_delivery) || 0),
+          price_pickup: Math.round(Number(p.price_pickup) || 0),
+          note: String(p.note || ''),
+          image: String(p.image || ''),
+          detail: String(p.detail || '')
+        };
+      })}
     };
   }
   function bodyJSON(){ return JSON.stringify(bodyObj()); }
@@ -728,6 +855,7 @@ html[data-mood="night"] #toast{background:var(--forest-2);color:#11150F}
   function renderAll(){
     renderNotice();
     renderPrices();
+    renderMarketAdmin();
     renderTabs();
     renderCal();
     renderChips();
@@ -792,6 +920,60 @@ html[data-mood="night"] #toast{background:var(--forest-2);color:#11150F}
       if (v > 0 && v < min) min = v;
     });
     el('priceSum').textContent = (min === Infinity ? '—' : fmtWon(min) + '원');
+  }
+
+  /* ---- 04 직거래 장터 ---- */
+  function renderMarketAdmin(){
+    var box = el('mkList');
+    if (!box || !state.cfg) return;
+    var list = state.cfg.market.products || [];
+    el('mkCount').textContent = list.length ? list.length + '품목' : '품목 없음';
+    if (!list.length){
+      box.innerHTML = '<p class="empty">아직 품목이 없습니다. 아래 ‘새 품목 추가’로 하나 만들어 주세요.</p>';
+      return;
+    }
+    var html = '';
+    list.forEach(function(p, i){
+      html += '<div class="mk-item" data-i="' + i + '">'
+        + '<div class="mk-item-h">'
+        +   '<span class="nm">' + mkEsc(p.name || '이름 없음') + '</span>'
+        +   '<span class="ord">'
+        +     '<button type="button" data-mv="-1" aria-label="위로 옮기기"' + (i === 0 ? ' disabled' : '') + '>↑</button>'
+        +     '<button type="button" data-mv="1" aria-label="아래로 옮기기"' + (i === list.length - 1 ? ' disabled' : '') + '>↓</button>'
+        +   '</span>'
+        +   '<button type="button" class="del" data-del="1" aria-label="이 품목 지우기">✕</button>'
+        + '</div>'
+        + '<div class="mk-g2">'
+        +   '<label class="mk-f"><span>품목명</span><input type="text" data-f="name" maxlength="60" value="' + mkEsc(p.name) + '"></label>'
+        +   '<label class="mk-f"><span>규격·부제</span><input type="text" data-f="sub" maxlength="90" value="' + mkEsc(p.sub) + '"></label>'
+        + '</div>'
+        + '<div class="mk-g2">'
+        +   '<label class="mk-f"><span>판매 상태</span><select data-f="status">' + MK_STATUS.map(function(s){
+              return '<option' + (s === p.status ? ' selected' : '') + '>' + s + '</option>';
+            }).join('') + '</select></label>'
+        +   '<label class="mk-f"><span>단위 (포·상자·개)</span><input type="text" data-f="unit" maxlength="8" value="' + mkEsc(p.unit) + '"></label>'
+        + '</div>'
+        + '<div class="mk-g2">'
+        +   '<label class="mk-f"><span>택배 포함가 (원)</span><input type="text" inputmode="numeric" data-f="price_delivery" value="' + fmtWon(p.price_delivery) + '"></label>'
+        +   '<label class="mk-f"><span>현장 수령가 (원)</span><input type="text" inputmode="numeric" data-f="price_pickup" value="' + fmtWon(p.price_pickup) + '"></label>'
+        + '</div>'
+        + '<label class="mk-f" style="margin-top:9px"><span>간단 설명</span><textarea data-f="note" maxlength="220">' + mkEsc(p.note) + '</textarea></label>'
+        + '<div class="mk-g2">'
+        +   '<label class="mk-f"><span>사진 파일명 (선택)</span><input type="text" data-f="image" maxlength="200" placeholder="market-rice.jpg" value="' + mkEsc(p.image) + '"></label>'
+        +   '<label class="mk-f"><span>상세 사진 파일명 (선택)</span><input type="text" data-f="detail" maxlength="200" placeholder="market-rice-detail.jpg" value="' + mkEsc(p.detail) + '"></label>'
+        + '</div>'
+        + '</div>';
+    });
+    box.innerHTML = html;
+  }
+
+  function mkItemOf(node){
+    var it = node && node.closest ? node.closest('.mk-item') : null;
+    if (!it) return null;
+    var i = parseInt(it.getAttribute('data-i'), 10);
+    var list = (state.cfg && state.cfg.market.products) || [];
+    if (!(i >= 0) || !list[i]) return null;
+    return {i: i, p: list[i], el: it};
   }
 
   /* ---- 03 달력 ---- */
@@ -995,6 +1177,92 @@ html[data-mood="night"] #toast{background:var(--forest-2);color:#11150F}
     renderPrices();
   });
 
+  /* ================= 이벤트: 직거래 장터 ================= */
+  el('mkList').addEventListener('input', function(ev){
+    var inp = ev.target;
+    if (!inp || !inp.getAttribute) return;
+    var f = inp.getAttribute('data-f');
+    if (!f || f === 'status') return;
+    var it = mkItemOf(inp);
+    if (!it) return;
+    if (f === 'price_delivery' || f === 'price_pickup'){
+      var digits = String(inp.value).replace(/[^0-9]/g, '');
+      it.p[f] = digits ? Math.min(99999999, Number(digits)) : 0;
+    } else {
+      it.p[f] = inp.value;
+      if (f === 'name'){
+        var nm = it.el.querySelector('.nm');
+        if (nm) nm.textContent = inp.value || '이름 없음';
+      }
+    }
+    markDirty();
+  });
+  el('mkList').addEventListener('change', function(ev){
+    var inp = ev.target;
+    if (!inp || !inp.getAttribute || inp.getAttribute('data-f') !== 'status') return;
+    var it = mkItemOf(inp);
+    if (!it) return;
+    var v = String(inp.value || '');
+    it.p.status = (MK_STATUS.indexOf(v) === -1) ? '판매중' : v;
+    markDirty();
+  });
+  el('mkList').addEventListener('focusout', function(ev){
+    var inp = ev.target;
+    if (!inp || !inp.getAttribute) return;
+    var f = inp.getAttribute('data-f');
+    if (f !== 'price_delivery' && f !== 'price_pickup') return;
+    var it = mkItemOf(inp);
+    if (it) inp.value = fmtWon(it.p[f]);
+  });
+  el('mkList').addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('[data-mv],[data-del]') : null;
+    if (!b) return;
+    var it = mkItemOf(b);
+    if (!it) return;
+    var list = state.cfg.market.products;
+    if (b.hasAttribute('data-mv')){
+      var d = parseInt(b.getAttribute('data-mv'), 10) || 0;
+      var j = it.i + d;
+      if (j < 0 || j >= list.length) return;
+      var tmp = list[it.i];
+      list[it.i] = list[j];
+      list[j] = tmp;
+      renderMarketAdmin();
+      markDirty();
+      return;
+    }
+    if (!b.classList.contains('armed')){
+      b.classList.add('armed');
+      b.textContent = '삭제?';
+      setTimeout(function(){
+        if (b.classList.contains('armed')){ b.classList.remove('armed'); b.textContent = '✕'; }
+      }, 4000);
+      return;
+    }
+    list.splice(it.i, 1);
+    renderMarketAdmin();
+    markDirty();
+    toast('품목을 지웠어요. 저장해야 홈페이지에 반영됩니다.');
+  });
+  el('mkAdd').addEventListener('click', function(){
+    if (!state.cfg) return;
+    var list = state.cfg.market.products || (state.cfg.market.products = []);
+    list.push({
+      id: 'p' + Date.now().toString(36),
+      name: '새 품목', sub: '', unit: '개', status: '준비중',
+      price_delivery: 0, price_pickup: 0, note: '', image: '', detail: ''
+    });
+    renderMarketAdmin();
+    markDirty();
+    var items = el('mkList').querySelectorAll('.mk-item');
+    var last = items[items.length - 1];
+    if (last){
+      last.scrollIntoView({behavior:'smooth', block:'center'});
+      var f = last.querySelector('input[data-f="name"]');
+      if (f){ f.focus(); try{ f.setSelectionRange(0, f.value.length); }catch(e){} }
+    }
+  });
+
   /* ================= 이벤트: 달력 ================= */
   el('roomTabs').addEventListener('click', function(ev){
     var b = ev.target.closest ? ev.target.closest('[data-room]') : null;
@@ -1187,6 +1455,10 @@ html[data-mood="night"] #toast{background:var(--forest-2);color:#11150F}
       return r + ': ' + (a.length ? a.length + '일 (' + a.join(', ') + ')' : '없음');
     });
     L.push('· 예약 마감 — ' + cl.join(' | '));
+    var mkp = o.market.products;
+    L.push('· 직거래 장터 — ' + (mkp.length ? mkp.map(function(p){
+      return p.name + ' [' + p.status + '] 택배 ' + fmtWon(p.price_delivery) + '원 / 현장 ' + fmtWon(p.price_pickup) + '원';
+    }).join(' | ') : '품목 없음'));
     L.push('· 반영: 이 내용을 홈페이지 admin-config.json 에 그대로 저장해 주세요.');
     return L.join('\n');
   }
