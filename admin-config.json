@@ -1,9 +1,5 @@
 {
-  "notice": {
-    "enabled": false,
-    "title": "",
-    "text": ""
-  },
+  "notice": { "enabled": false, "title": "", "text": "" },
   "prices": {
     "밤의풍경": 130000,
     "들꽃향기": 150000,
@@ -43,20 +39,8 @@
         "note": "10kg 43,000원(택배비 5,000원 선불 포함). 펜션에서 직접 받으시면 38,000원이에요.",
         "image": "market-sweet.jpg",
         "detail": "market-sweet-detail.jpg"
-      },
-      {
-        "id": "test-item",
-        "name": "테스트 품목(확인용)",
-        "sub": "동적 품목 추가 확인 · 사진 없음",
-        "unit": "개",
-        "status": "준비중",
-        "price_delivery": 5000,
-        "price_pickup": 4000,
-        "note": "관리자에서 새 품목을 넣으면 이렇게 카드가 나옵니다.",
-        "image": "",
-        "detail": ""
       }
     ]
   },
-  "updatedAt": "2026-12-16T20:55:00+09:00"
+  "updatedAt": "2026-12-16T20:40:00+09:00"
 }
