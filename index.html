@@ -513,29 +513,39 @@ html.lb-open,html.lb-open body{overflow:hidden}
   transition:background .2s,color .2s,border-color .2s;
 }
 .chip.on{background:var(--forest);border-color:var(--forest);color:var(--btn-ink)}
-.places{display:grid;gap:10px}
+.places{display:grid;gap:14px}
 .place{
-  display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start;
-  padding:16px 16px 16px 15px;
-  border:1px solid var(--rule-soft);border-radius:16px;
+  position:relative;display:flex;flex-direction:column;min-width:0;
+  border:1px solid var(--rule-soft);border-radius:18px;overflow:hidden;
   background:var(--paper-2);
-  transition:border-color .25s,transform .25s,opacity .25s;
+  transition:border-color .25s,opacity .25s;
 }
 .place:hover{border-color:var(--rule)}
 .place[hidden]{display:none}
+.place .ph{
+  position:relative;aspect-ratio:16/10;overflow:hidden;
+  background:var(--paper-3);
+}
+.place .ph img{
+  display:block;width:100%;height:100%;object-fit:cover;
+  transition:transform .6s cubic-bezier(.2,.7,.3,1);
+}
+.place:hover .ph img{transform:scale(1.04)}
+.place-body{padding:14px 16px 17px}
 .min{
-  display:grid;place-items:center;align-content:center;
-  width:56px;height:56px;border-radius:14px;
-  background:color-mix(in srgb,var(--forest) 7%,var(--paper-2));
-  border:1px solid var(--rule-soft);
+  position:absolute;left:12px;top:12px;
+  display:inline-flex;align-items:baseline;gap:3px;
+  padding:5px 10px 6px;border-radius:999px;
+  background:rgba(16,20,16,.55);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
 }
 .min b{
-  font-family:'Hahmlet',serif;font-size:20px;font-weight:500;
-  line-height:1;letter-spacing:-.03em;color:var(--ink);
+  font-family:'Hahmlet',serif;font-size:14px;font-weight:500;
+  line-height:1;letter-spacing:-.02em;color:#FBF6EA;
 }
 .min small{
   font-family:'JetBrains Mono',monospace;font-size:8px;
-  letter-spacing:.14em;color:var(--ink-3);margin-top:4px;text-transform:uppercase;
+  letter-spacing:.14em;color:rgba(248,242,227,.82);text-transform:uppercase;
 }
 .place h3{font-size:14.5px;font-weight:700;letter-spacing:-.02em;line-height:1.4}
 .place p{font-size:12px;line-height:1.6;color:var(--ink-2);margin-top:3px}
@@ -1119,7 +1129,7 @@ html[data-mood="night"] .cal-note{color:#E8A38C}
   .timeline .t{display:block;margin-bottom:10px}
   .timeline b{display:block;font-size:19px}
   .timeline p{margin-top:4px}
-  .places{grid-template-columns:1fr 1fr;gap:12px}
+  .places{grid-template-columns:1fr 1fr;gap:16px}
   .way{grid-template-columns:1fr 1fr;gap:40px}
   .bk{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;align-items:start;padding:36px}
   .bk .bk-lede{grid-column:1 / -1;max-width:none;margin-bottom:24px}
@@ -1728,40 +1738,84 @@ html[data-mood="night"] .cal-note{color:#E8A38C}
 
       <div class="places" id="places">
         <article class="place" data-cat="spot">
-          <div class="min"><b>4</b><small>min</small></div>
-          <div>
+          <div class="ph">
+            <img src="photo-miruji.jpg" width="760" height="475" loading="lazy" decoding="async"
+                 alt="황금빛 노을과 갯벌 위로 배 한 척이 정박해 있는 화도면 미루지 선착장 풍경">
+            <div class="min"><b>4</b><small>min</small></div>
+          </div>
+          <div class="place-body">
             <h3>미루지 선착장</h3>
             <p>조용한 포구에서 만나는 일출과 노을.</p>
             <span class="tag">바다 · 포구</span>
           </div>
         </article>
         <article class="place" data-cat="spot">
-          <div class="min"><b>7</b><small>min</small></div>
-          <div>
+          <div class="ph">
+            <img src="photo-dongmak.jpg" width="760" height="475" loading="lazy" decoding="async"
+                 alt="붉은 노을이 진 동막해수욕장 하늘 위로 불꽃이 터지는 저녁 바다 풍경">
+            <div class="min"><b>7</b><small>min</small></div>
+          </div>
+          <div class="place-body">
             <h3>동막해변</h3>
             <p>붉은 노을로 알려진 강화의 바다.</p>
             <span class="tag">바다 · 노을</span>
           </div>
         </article>
         <article class="place" data-cat="spot">
-          <div class="min"><b>13</b><small>min</small></div>
-          <div>
+          <div class="ph">
+            <img src="photo-bunori.jpg" width="760" height="475" loading="lazy" decoding="async"
+                 alt="화도면 분오리돈대의 두꺼운 석축과 포문, 그 너머로 보이는 서해 바다">
+            <div class="min"><b>8</b><small>min</small></div>
+          </div>
+          <div class="place-body">
+            <h3>분오리돈대</h3>
+            <p>초지진과 마주 보는 조선의 돈대, 갯벌과 노을.</p>
+            <span class="tag">유적 · 바다</span>
+          </div>
+        </article>
+        <article class="place" data-cat="spot">
+          <div class="ph">
+            <img src="photo-manisan.jpg" width="760" height="475" loading="lazy" decoding="async"
+                 alt="마니산 정상 능선과 기암, 그 너머로 펼쳐진 강화의 산줄기와 바다">
+            <div class="min"><b>13</b><small>min</small></div>
+          </div>
+          <div class="place-body">
             <h3>마니산 · 함허동천</h3>
             <p>참성단이 있는 마니산과 계곡 산책로.</p>
             <span class="tag">산 · 계곡</span>
           </div>
         </article>
         <article class="place" data-cat="spot">
-          <div class="min"><b>24</b><small>min</small></div>
-          <div>
+          <div class="ph">
+            <img src="photo-jeondeungsa.jpg" width="760" height="475" loading="lazy" decoding="async"
+                 alt="파란 하늘 아래 전등사 대웅보전의 처마와 단청, 뒤로 우거진 소나무 숲">
+            <div class="min"><b>20</b><small>min</small></div>
+          </div>
+          <div class="place-body">
+            <h3>전등사</h3>
+            <p>정족산 자락의 천년 고찰.</p>
+            <span class="tag">사찰 · 숲</span>
+          </div>
+        </article>
+        <article class="place" data-cat="spot">
+          <div class="ph">
+            <img src="photo-luge.jpg" width="760" height="475" loading="lazy" decoding="async"
+                 alt="초록 잔디 언덕을 내려오는 루지 카트를 타고 내려오는 가족">
+            <div class="min"><b>24</b><small>min</small></div>
+          </div>
+          <div class="place-body">
             <h3>강화루지</h3>
             <p>바다를 내려다보며 달리는 루지 코스.</p>
             <span class="tag">액티비티</span>
           </div>
         </article>
         <article class="place" data-cat="spot">
-          <div class="min"><b>45</b><small>min</small></div>
-          <div>
+          <div class="ph">
+            <img src="photo-bomunsa.jpg" width="760" height="475" loading="lazy" decoding="async"
+                 alt="석모도 보문사 극락보전의 단청과 그 뒤로 펼쳐진 산자락">
+            <div class="min"><b>45</b><small>min</small></div>
+          </div>
+          <div class="place-body">
             <h3>석모도 미네랄온천 · 보문사</h3>
             <p>바다를 마주한 온천과 사찰.</p>
             <span class="tag">온천 · 사찰</span>
@@ -1769,24 +1823,36 @@ html[data-mood="night"] .cal-note{color:#E8A38C}
         </article>
 
         <article class="place" data-cat="food">
-          <div class="min"><b>1</b><small>min</small></div>
-          <div>
+          <div class="ph">
+            <img src="photo-toga.jpg" width="760" height="475" loading="lazy" decoding="async"
+                 alt="토가 두부전문점 상에 차려진 두부 요리와 나물 반찬">
+            <div class="min"><b>1</b><small>min</small></div>
+          </div>
+          <div class="place-body">
             <h3>토가 두부전문점</h3>
             <p>두부 요리 전문점.</p>
             <span class="tag">두부</span>
           </div>
         </article>
         <article class="place" data-cat="food">
-          <div class="min"><b>3</b><small>min</small></div>
-          <div>
+          <div class="ph">
+            <img src="photo-meil.jpg" width="720" height="450" loading="lazy" decoding="async"
+                 alt="하얀꽃메밀 메밀국수 한 그릇과 나물 반찬">
+            <div class="min"><b>3</b><small>min</small></div>
+          </div>
+          <div class="place-body">
             <h3>하얀꽃메밀</h3>
             <p>메밀국수 한 그릇.</p>
             <span class="tag">메밀 · 한식</span>
           </div>
         </article>
         <article class="place" data-cat="food">
-          <div class="min"><b>8</b><small>min</small></div>
-          <div>
+          <div class="ph">
+            <img src="photo-yeojin.jpg" width="760" height="475" loading="lazy" decoding="async"
+                 alt="분오어판장 여진호에서 낸 회 한 접시와 채소, 초장">
+            <div class="min"><b>8</b><small>min</small></div>
+          </div>
+          <div class="place-body">
             <h3>분오어판장 여진호</h3>
             <p>회와 조개구이.</p>
             <span class="tag">회 · 조개구이</span>
@@ -1794,10 +1860,14 @@ html[data-mood="night"] .cal-note{color:#E8A38C}
         </article>
 
         <article class="place" data-cat="cafe">
-          <div class="min"><b>11</b><small>min</small></div>
-          <div>
+          <div class="ph">
+            <img src="photo-tramonto.jpg" width="720" height="450" loading="lazy" decoding="async"
+                 alt="카페 트라몬토 데크에서 바라본 강화 바다와 산줄기">
+            <div class="min"><b>11</b><small>min</small></div>
+          </div>
+          <div class="place-body">
             <h3>카페 트라몬토</h3>
-            <p>디저트 카페.</p>
+            <p>바다를 마주한 데크 카페.</p>
             <span class="tag">카페 · 디저트</span>
           </div>
         </article>
