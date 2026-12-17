@@ -449,6 +449,11 @@ html[data-mood="night"] .cover-logo .logo-night{display:block}
   margin-top:14px;font-family:'JetBrains Mono',monospace;
   font-size:9.5px;letter-spacing:.12em;color:var(--ink-3);text-transform:uppercase;
 }
+/* 그리드 카드는 사진마다 초점을 따로 잡는다 */
+.gal-grid .gal-card .gal-btn img{object-position:50% 50%}
+.gal-grid .gal-card .gal-btn img.pos-left{object-position:24% 50%}
+.gal-grid .gal-card .gal-btn img.pos-right{object-position:78% 50%}
+.gal-now .gal-grid .gal-card:nth-child(4) .gal-btn img{object-position:50% 42%}
 @media (hover:hover){.gal-btn:hover img{transform:scale(1.035)}}
 
 /* lightbox */
@@ -1618,6 +1623,51 @@ html[data-mood="night"] .cal-note{color:#E8A38C}
         </div>
         <p class="gal-note">사진을 누르면 크게 볼 수 있습니다 · 마당 · 수영장 · 데크 · 밤 · 꽃</p>
 
+        <div class="gallery gal-now" id="now-photos">
+          <div class="gal-head">
+            <span class="gal-k">Season · 같은 자리의 다른 날</span>
+            <h3>마당의 여러 표정</h3>
+            <p>잔디가 초록으로 차오른 날, 안개가 마니산 허리까지 내려앉은 아침, 철쭉이 핀 맑은 날. 같은 마당을 여러 날에 나눠 담아 두었습니다.</p>
+          </div>
+          <figure class="gal-feature">
+            <button class="gal-btn" type="button" data-gal aria-label="사진 크게 보기 — 여름 잔디마당">
+              <img src="photo-yard-summer.jpg" width="1000" height="750" loading="lazy" decoding="async"
+                   alt="나무 그늘 아래 하얀 파라솔과 빨간 그네, 나무 벤치가 놓인 넓은 잔디마당">
+            </button>
+            <figcaption><b>여름 잔디마당</b> 파라솔과 그네, 벤치가 있는 마당 한가운데.</figcaption>
+          </figure>
+          <div class="gal-grid" role="list" aria-label="마당과 펜션 전경 사진">
+            <figure class="gal-card" role="listitem">
+              <button class="gal-btn" type="button" data-gal aria-label="사진 크게 보기 — 붉은 꽃 너머 마당">
+                <img class="pos-left" src="photo-garden-red.jpg" width="1000" height="474" loading="lazy" decoding="async"
+                     alt="붉은 꽃과 하얀 수국 너머로 잔디마당과 펜션 지붕이 보이는 정원">
+              </button>
+              <figcaption><b>붉은 꽃 너머</b> 화단의 붉은 꽃과 수국 너머의 잔디마당.</figcaption>
+            </figure>
+            <figure class="gal-card" role="listitem">
+              <button class="gal-btn" type="button" data-gal aria-label="사진 크게 보기 — 철쭉 피는 날의 펜션">
+                <img src="photo-pension-spring.jpg" width="1000" height="474" loading="lazy" decoding="async"
+                     alt="파란 하늘 아래 철쭉과 꽃이 핀 잔디마당, 빨간 그네와 펜션 정면">
+              </button>
+              <figcaption><b>철쭉 피는 날</b> 꽃이 핀 마당에서 본 펜션 정면.</figcaption>
+            </figure>
+            <figure class="gal-card" role="listitem">
+              <button class="gal-btn" type="button" data-gal aria-label="사진 크게 보기 — 안개 내린 마니산과 펜션">
+                <img src="photo-pension-mist.jpg" width="1000" height="474" loading="lazy" decoding="async"
+                     alt="안개가 마니산 허리까지 내려앉은 아침, 나뭇가지 너머로 보이는 펜션 지붕들">
+              </button>
+              <figcaption><b>안개 낀 마니산</b> 마니산 허리까지 안개가 내려앉은 아침.</figcaption>
+            </figure>
+            <figure class="gal-card" role="listitem">
+              <button class="gal-btn" type="button" data-gal aria-label="사진 크게 보기 — 산수국과 정원 인형">
+                <img src="photo-hydrangea-doll.jpg" width="750" height="1000" loading="lazy" decoding="async"
+                     alt="보라색 산수국 곁 나무 데크에 앉아 있는 밀짚모자 정원 인형">
+              </button>
+              <figcaption><b>산수국과 정원 인형</b> 보라 산수국 곁에 앉힌 밀짚모자 소품.</figcaption>
+            </figure>
+          </div>
+        </div>
+
         <div class="gallery gal-night" id="night-photos">
           <div class="gal-head">
             <span class="gal-k">Night · 밤의 마당</span>
@@ -1695,11 +1745,32 @@ html[data-mood="night"] .cal-note{color:#E8A38C}
               <figcaption><b>미루지 선착장</b> 펜션에서 차로 4분, 조용한 포구의 일출과 노을.</figcaption>
             </figure>
             <figure class="gal-card" role="listitem">
+              <button class="gal-btn" type="button" data-gal aria-label="사진 크게 보기 — 분오선착장">
+                <img src="photo-bunori-dock.jpg" width="1000" height="474" loading="lazy" decoding="async"
+                     alt="부두에 정박한 흰 어선과 선착장 건물, 잔잔한 바다">
+              </button>
+              <figcaption><b>분오선착장</b> 차로 8분, 어선이 정박해 있는 조용한 선착장.</figcaption>
+            </figure>
+            <figure class="gal-card" role="listitem">
+              <button class="gal-btn" type="button" data-gal aria-label="사진 크게 보기 — 분오 앞바다">
+                <img src="photo-bunori-sea.jpg" width="1000" height="474" loading="lazy" decoding="async"
+                     alt="분오선착장 앞 잔잔한 바다와 멀리 보이는 섬, 지나는 작은 배">
+              </button>
+              <figcaption><b>분오 앞바다</b> 선착장 앞으로 펼쳐진 맑은 바다와 섬들.</figcaption>
+            </figure>
+            <figure class="gal-card" role="listitem">
               <button class="gal-btn" type="button" data-gal aria-label="사진 크게 보기 — 우리집 앞바다 갯벌">
                 <img src="photo-tidal-dawn.jpg" width="1100" height="825" loading="lazy" decoding="async"
                      alt="이른 아침 여명 빛이 갯벌 물길 위로 번져 나가는 농부의아침 앞바다 갯벌">
               </button>
               <figcaption><b>우리집 앞바다 갯벌</b> 여명 빛이 물길 위로 번지는 바닷가.</figcaption>
+            </figure>
+            <figure class="gal-card" role="listitem">
+              <button class="gal-btn" type="button" data-gal aria-label="사진 크게 보기 — 앞바다 갯벌 노을">
+                <img src="photo-tidal-sunset.jpg" width="1000" height="462" loading="lazy" decoding="async"
+                     alt="주황빛 하늘 아래 물이 빠진 넓은 갯벌과 지는 해">
+              </button>
+              <figcaption><b>앞바다 갯벌 노을</b> 물이 빠진 갯벌 위로 해가 지는 저녁.</figcaption>
             </figure>
             <figure class="gal-card" role="listitem">
               <button class="gal-btn" type="button" data-gal aria-label="사진 크게 보기 — 동막해수욕장 노을과 불꽃놀이">
@@ -1708,6 +1779,44 @@ html[data-mood="night"] .cal-note{color:#E8A38C}
               </button>
               <figcaption><b>동막해수욕장</b> 붉은 노을과 밤바다 불꽃놀이.</figcaption>
             </figure>
+          </div>
+
+          <div class="gallery gal-dongmak" id="dongmak-photos">
+            <div class="gal-head">
+              <span class="gal-k">Dongmak · 동막해수욕장</span>
+              <h3>모래밭과 ‘Dong막’</h3>
+              <p>차로 7분이면 닿는 동막해수욕장. 낮의 구름, 해 질 무렵의 노을, 조명이 들어온 밤까지 같은 해변이 시간마다 다른 빛을 냅니다.</p>
+            </div>
+            <div class="gal-grid" role="list" aria-label="동막해수욕장 사진">
+              <figure class="gal-card" role="listitem">
+                <button class="gal-btn" type="button" data-gal aria-label="사진 크게 보기 — 동막해변 조형물">
+                  <img src="photo-dongmak-sign.jpg" width="1000" height="750" loading="lazy" decoding="async"
+                       alt="동막해수욕장 모래밭에 세워진 ‘Dong막’ 글자 조형물과 구름 낀 하늘">
+                </button>
+                <figcaption><b>낮의 ‘Dong막’</b> 모래밭에 세워 둔 동막해변 조형물.</figcaption>
+              </figure>
+              <figure class="gal-card" role="listitem">
+                <button class="gal-btn" type="button" data-gal aria-label="사진 크게 보기 — 동막해변 노을">
+                  <img src="photo-dongmak-dusk.jpg" width="1000" height="750" loading="lazy" decoding="async"
+                       alt="짙은 구름 사이로 노을이 번지는 동막해수욕장, 물가를 걷는 사람의 실루엣">
+                </button>
+                <figcaption><b>동막 노을</b> 구름 낀 하늘 아래 해변을 걷는 사람.</figcaption>
+              </figure>
+              <figure class="gal-card" role="listitem">
+                <button class="gal-btn" type="button" data-gal aria-label="사진 크게 보기 — 동막 바다와 구름">
+                  <img src="photo-dongmak-deck.jpg" width="1000" height="750" loading="lazy" decoding="async"
+                       alt="나무 데크와 바위 너머로 펼쳐진 잔잔한 바다와 구름">
+                </button>
+                <figcaption><b>바다와 구름</b> 데크 끝에서 바라보는 잔잔한 바다.</figcaption>
+              </figure>
+              <figure class="gal-card" role="listitem">
+                <button class="gal-btn" type="button" data-gal aria-label="사진 크게 보기 — 밤의 동막해변 조형물">
+                  <img src="photo-dongmak-night.jpg" width="1000" height="474" loading="lazy" decoding="async"
+                       alt="밤하늘 아래 조명이 켜진 ‘Dongmak’ 조형물과 어두운 바다">
+                </button>
+                <figcaption><b>밤의 ‘Dong막’</b> 조명이 들어온 밤의 조형물과 바다.</figcaption>
+              </figure>
+            </div>
           </div>
         </div>
       </div>
