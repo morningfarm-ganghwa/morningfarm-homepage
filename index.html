@@ -560,6 +560,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
   border:1px solid var(--rule-soft);border-radius:18px;
   background:var(--paper-2);
 }
+.winter-sea[hidden]{display:none}
 .winter-sea .gal-k{display:block;margin-bottom:14px}
 .sea-fig{
   margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);
@@ -2455,6 +2456,7 @@ html[data-mood="night"] .cal-note{color:#E8A38C}
   /* ---------------- around filter ---------------- */
   var chips = [].slice.call(document.querySelectorAll('.chip'));
   var places = [].slice.call(document.querySelectorAll('.place'));
+  var winterSea = document.querySelector('.winter-sea');
   chips.forEach(function(chip){
     chip.addEventListener('click', function(){
       var cat = chip.getAttribute('data-cat');
@@ -2468,6 +2470,10 @@ html[data-mood="night"] .cal-note{color:#E8A38C}
         if (show) p.removeAttribute('hidden');
         else p.setAttribute('hidden','');
       });
+      if (winterSea){
+        if (cat === 'all' || cat === 'spot') winterSea.removeAttribute('hidden');
+        else winterSea.setAttribute('hidden','');
+      }
     });
   });
 
