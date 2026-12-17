@@ -556,23 +556,31 @@ html.lb-open,html.lb-open body{overflow:hidden}
 }
 .around-note{margin-top:14px;font-size:11.5px;color:var(--ink-3)}
 .winter-sea{
-  margin-top:24px;padding-top:20px;border-top:1px solid var(--rule-soft);
+  margin-top:26px;padding:18px;
+  border:1px solid var(--rule-soft);border-radius:18px;
+  background:var(--paper-2);
 }
-.winter-sea .gal-k{display:block;margin-bottom:12px}
+.winter-sea .gal-k{display:block;margin-bottom:14px}
 .sea-fig{
   margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);
-  gap:16px;align-items:center;
+  gap:18px;align-items:center;
 }
-.sea-fig .gal-btn{width:min(42vw,210px);aspect-ratio:3/4;border-radius:14px;border-color:var(--rule-soft)}
-.sea-fig figcaption{font-size:11.5px;line-height:1.65;color:var(--ink-3);max-width:30ch}
+.sea-fig .gal-btn{width:min(44vw,240px);aspect-ratio:3/4;border-radius:12px;border-color:var(--rule-soft)}
+.sea-fig figcaption{font-size:12px;line-height:1.72;color:var(--ink-2);max-width:36ch}
 .sea-fig figcaption b{
-  display:block;margin-bottom:5px;
-  font-size:12.5px;font-weight:600;color:var(--ink);letter-spacing:-.01em;
+  display:block;margin-bottom:6px;
+  font-size:15px;font-weight:600;color:var(--ink);letter-spacing:-.02em;
 }
 .sea-fig figcaption span{
-  display:block;margin-top:9px;
+  display:block;margin-top:10px;
   font-family:'JetBrains Mono',monospace;font-size:8.5px;
   letter-spacing:.12em;text-transform:uppercase;color:var(--amber);
+}
+@media (max-width:519px){
+  .winter-sea{padding:14px}
+  .sea-fig{grid-template-columns:1fr;gap:14px}
+  .sea-fig .gal-btn{width:min(62vw,230px)}
+  .sea-fig figcaption{max-width:none}
 }
 
 /* way */
@@ -1898,7 +1906,7 @@ html[data-mood="night"] .cal-note{color:#E8A38C}
             <img src="photo-dongmak-winter.jpg" width="760" height="1013" loading="lazy" decoding="async"
                  alt="갯벌이 얼어붙은 겨울 동막해수욕장, 노을이 번지는 모래사장">
           </button>
-          <figcaption><b>겨울 동막해수욕장</b> 갯벌이 어는 날, 노을이 바다로 내려앉습니다.<span>차로 7분 · 동막해변</span></figcaption>
+          <figcaption><b>겨울 동막해수욕장</b> 한겨울 갯벌은 얕은 물이 얼어 하얗게 갈라집니다. 해가 지는 시간, 차로 7분이면 이 풍경을 만납니다.<span>차로 7분 · 동막해변</span></figcaption>
         </figure>
       </div>
 
