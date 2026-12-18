@@ -3633,7 +3633,7 @@ html[data-mood="night"] .cal-note{color:#E8A38C}
           t = '1' + u + ' ' + adminMoney(gu) + '원에 택배비 ' + adminMoney(p.ship_fee) + '원이 붙어 ' + adminMoney(gu + p.ship_fee) + '원이에요.';
           if (th){
             t += ' ' + th + u + ' 이상 주문하시면 택배비가 무료(' + th + u + ' ' + adminMoney(gu * th) + '원)입니다.';
-            if (qty >= th) t += ' 지금 ' + qty + u + '로 계산되어 택배비가 0원이에요.';
+            if (qty >= th) t += ' 지금 수량(' + qty + u + ')에 택배비 0원이 적용됐어요.';
             else t += ' ' + (th - qty) + u + '만 더 고르시면 무료가 됩니다.';
           }
         } else {
