@@ -655,6 +655,14 @@ html[data-mood="night"] #toast{background:var(--forest-2);color:#11150F}
         unit: '상자', status: '판매중', price_delivery: 43000, price_pickup: 38000,
         note: '황토밭에서 해풍 맞고 자란 호박고구마예요. 10kg 상자로 보내드리고, 펜션에서 직접 받으시면 택배비만큼 빼 드립니다.',
         image: 'market-sweet.jpg', detail: 'market-sweet-detail.jpg'
+      },
+      {
+        id: 'starch-1kg', name: '강화 속노랑 고구마묵전분 1kg',
+        sub: '직접 갈아 가라앉혀 말린 100% 수제 전분 · 고구마 7~10kg 분량',
+        unit: '봉', status: '판매중', price_delivery: 30000, price_pickup: 25000,
+        ship_fee: 5000, free_ship_qty: 2,
+        note: '강화 속노랑 고구마를 갈아 물에 가라앉혀 말렸습니다. 물만 부으면 고구마 향이 그대로예요. 2봉(2kg) 이상 주문하시면 택배비가 무료입니다.',
+        image: 'market-starch.jpg', detail: 'market-starch-detail.jpg'
       }
     ] };
   }
@@ -674,6 +682,8 @@ html[data-mood="night"] #toast{background:var(--forest-2);color:#11150F}
       status: st,
       price_delivery: mkNum(raw.price_delivery),
       price_pickup: mkNum(raw.price_pickup),
+      ship_fee: mkNum(raw.ship_fee),
+      free_ship_qty: mkNum(raw.free_ship_qty),
       note: mkTxt(raw.note, 220),
       image: String(raw.image == null ? '' : raw.image).trim().slice(0, 200),
       detail: String(raw.detail == null ? '' : raw.detail).trim().slice(0, 200)
@@ -842,6 +852,8 @@ html[data-mood="night"] #toast{background:var(--forest-2);color:#11150F}
           status: String(p.status || '판매중'),
           price_delivery: Math.round(Number(p.price_delivery) || 0),
           price_pickup: Math.round(Number(p.price_pickup) || 0),
+          ship_fee: Math.round(Number(p.ship_fee) || 0),
+          free_ship_qty: Math.round(Number(p.free_ship_qty) || 0),
           note: String(p.note || ''),
           image: String(p.image || ''),
           detail: String(p.detail || '')
@@ -956,6 +968,10 @@ html[data-mood="night"] #toast{background:var(--forest-2);color:#11150F}
         + '<div class="mk-g2">'
         +   '<label class="mk-f"><span>택배 포함가 (원)</span><input type="text" inputmode="numeric" data-f="price_delivery" value="' + fmtWon(p.price_delivery) + '"></label>'
         +   '<label class="mk-f"><span>현장 수령가 (원)</span><input type="text" inputmode="numeric" data-f="price_pickup" value="' + fmtWon(p.price_pickup) + '"></label>'
+        + '</div>'
+        + '<div class="mk-g2">'
+        +   '<label class="mk-f"><span>택배비 (원 · 무료 기준 전)</span><input type="text" inputmode="numeric" data-f="ship_fee" value="' + fmtWon(p.ship_fee) + '"></label>'
+        +   '<label class="mk-f"><span>택배비 무료 (이 수량부터 · 0이면 없음)</span><input type="text" inputmode="numeric" data-f="free_ship_qty" value="' + (Math.round(Number(p.free_ship_qty) || 0)) + '"></label>'
         + '</div>'
         + '<label class="mk-f" style="margin-top:9px"><span>간단 설명</span><textarea data-f="note" maxlength="220">' + mkEsc(p.note) + '</textarea></label>'
         + '<div class="mk-g2">'
@@ -1185,7 +1201,7 @@ html[data-mood="night"] #toast{background:var(--forest-2);color:#11150F}
     if (!f || f === 'status') return;
     var it = mkItemOf(inp);
     if (!it) return;
-    if (f === 'price_delivery' || f === 'price_pickup'){
+    if (f === 'price_delivery' || f === 'price_pickup' || f === 'ship_fee' || f === 'free_ship_qty'){
       var digits = String(inp.value).replace(/[^0-9]/g, '');
       it.p[f] = digits ? Math.min(99999999, Number(digits)) : 0;
     } else {
@@ -1210,9 +1226,13 @@ html[data-mood="night"] #toast{background:var(--forest-2);color:#11150F}
     var inp = ev.target;
     if (!inp || !inp.getAttribute) return;
     var f = inp.getAttribute('data-f');
-    if (f !== 'price_delivery' && f !== 'price_pickup') return;
-    var it = mkItemOf(inp);
-    if (it) inp.value = fmtWon(it.p[f]);
+    if (f === 'price_delivery' || f === 'price_pickup' || f === 'ship_fee'){
+      var it = mkItemOf(inp);
+      if (it) inp.value = fmtWon(it.p[f]);
+    } else if (f === 'free_ship_qty'){
+      var it2 = mkItemOf(inp);
+      if (it2) inp.value = String(Math.round(Number(it2.p[f]) || 0));
+    }
   });
   el('mkList').addEventListener('click', function(ev){
     var b = ev.target.closest ? ev.target.closest('[data-mv],[data-del]') : null;
@@ -1250,7 +1270,7 @@ html[data-mood="night"] #toast{background:var(--forest-2);color:#11150F}
     list.push({
       id: 'p' + Date.now().toString(36),
       name: '새 품목', sub: '', unit: '개', status: '준비중',
-      price_delivery: 0, price_pickup: 0, note: '', image: '', detail: ''
+      price_delivery: 0, price_pickup: 0, ship_fee: 0, free_ship_qty: 0, note: '', image: '', detail: ''
     });
     renderMarketAdmin();
     markDirty();
