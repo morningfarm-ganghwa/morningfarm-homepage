@@ -892,6 +892,11 @@ html[data-mood="night"] .cal-note{color:#E8A38C}
 }
 .mk-sub{font-size:11.5px;font-weight:600;color:var(--ink-3);letter-spacing:-.01em;line-height:1.62}
 .mk-note{font-size:12.5px;line-height:1.72;color:var(--ink-2)}
+.mk-ship{
+  display:flex;align-items:center;gap:6px;margin-top:1px;
+  font-size:11.5px;font-weight:800;color:var(--amber);letter-spacing:-.01em;line-height:1.5;
+}
+.mk-ship::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;flex:0 0 auto}
 .mk-prices{
   display:flex;flex-wrap:wrap;gap:5px 18px;
   margin-top:2px;padding-top:11px;border-top:1px dashed var(--rule);
@@ -2473,6 +2478,20 @@ html[data-mood="night"] .cal-note{color:#E8A38C}
           note: '황토밭에서 해풍 맞고 자란 호박고구마예요. 10kg 상자로 보내드리고, 펜션에서 직접 받으시면 택배비만큼 빼 드립니다.',
           image: 'market-sweet.jpg',
           detail: 'market-sweet-detail.jpg'
+        },
+        {
+          id: 'starch-1kg',
+          name: '강화 속노랑 고구마묵전분 1kg',
+          sub: '직접 갈아 가라앉혀 말린 100% 수제 전분 · 고구마 7~10kg 분량',
+          unit: '봉',
+          status: '판매중',
+          price_delivery: 30000,
+          price_pickup: 25000,
+          ship_fee: 5000,
+          free_ship_qty: 2,
+          note: '강화 속노랑 고구마를 갈아 물에 가라앉혀 말렸습니다. 물만 부으면 고구마 향이 그대로예요. 2봉(2kg) 이상 주문하시면 택배비가 무료입니다.',
+          image: 'market-starch.jpg',
+          detail: 'market-starch-detail.jpg'
         }
       ]
     }
@@ -3436,6 +3455,9 @@ html[data-mood="night"] .cal-note{color:#E8A38C}
       status: status,
       price_delivery: num(raw.price_delivery),
       price_pickup: num(raw.price_pickup),
+      /* 택배비를 따로 받는 품목 — free_ship_qty 개 이상이면 0원 (없으면 0) */
+      ship_fee: num(raw.ship_fee),
+      free_ship_qty: Math.round(num(raw.free_ship_qty)),
       note: txt(raw.note, 220),
       image: img,
       detail: det
@@ -3461,6 +3483,43 @@ html[data-mood="night"] .cal-note{color:#E8A38C}
     if (!p) return 0;
     var v = (method === 'pickup') ? p.price_pickup : p.price_delivery;
     return Math.max(0, Math.round(Number(v) || 0));
+  }
+  /* 택배비를 따로 계산하는 품목(ship_fee) — 물건값은 현장 수령가 기준이고,
+     free_ship_qty 개 이상이면 택배비가 0원이 됩니다. ship_fee 가 없으면 지금처럼
+     택배 포함가 한 값으로 계산합니다(쌀·고구마). */
+  function mkGoodsUnitOf(p){
+    if (!p) return 0;
+    if (!(p.ship_fee > 0)) return mkPriceOf(p, 'delivery');
+    var k = mkPriceOf(p, 'pickup');
+    if (k > 0) return k;
+    return Math.max(0, mkPriceOf(p, 'delivery') - p.ship_fee);
+  }
+  function mkFreeShipOf(p){
+    if (!p || !(p.ship_fee > 0)) return 0;
+    var th = Math.round(Number(p.free_ship_qty) || 0);
+    return th > 1 ? th : 0;
+  }
+  function mkShipFeeOf(p, method, qty){
+    if (!p || method === 'pickup') return 0;
+    var fee = Math.max(0, Math.round(Number(p.ship_fee) || 0));
+    if (!fee) return 0;
+    var th = mkFreeShipOf(p);
+    if (th && qty >= th) return 0;
+    return fee;
+  }
+  function mkGoodsOf(p, method, qty){
+    if (!p) return 0;
+    if (method !== 'pickup' && p.ship_fee > 0) return mkGoodsUnitOf(p) * qty;
+    return mkPriceOf(p, method) * qty;
+  }
+  function mkTotalOf(p, method, qty){
+    if (!p) return 0;
+    return mkGoodsOf(p, method, qty) + mkShipFeeOf(p, method, qty);
+  }
+  function mkFreeShipText(p){
+    var th = mkFreeShipOf(p);
+    if (!th) return '';
+    return th + mkUnitOf(p) + ' 이상 주문 시 택배비 무료';
   }
   function mkCur(){
     var p = mkById(mkState.id);
@@ -3492,6 +3551,8 @@ html[data-mood="night"] .cal-note{color:#E8A38C}
     if (mkPriceOf(p, 'delivery') > 0) html += '<div><dt>택배 포함</dt><dd>' + adminMoney(mkPriceOf(p, 'delivery')) + '<small>원</small></dd></div>';
     if (mkPriceOf(p, 'pickup') > 0) html += '<div><dt>직접 수령</dt><dd>' + adminMoney(mkPriceOf(p, 'pickup')) + '<small>원</small></dd></div>';
     html += '</dl>';
+    var shipLine = mkFreeShipText(p);
+    if (shipLine) html += '<p class="mk-ship">' + mkEsc(shipLine) + '</p>';
     html += '<div class="mk-acts">';
     html += '<button class="btn btn-solid" type="button" data-mk-order="' + mkEsc(p.id) + '"' + (mkAvailable(p) ? '' : ' disabled') + '>' +
       (mkAvailable(p) ? '주문 문의하기' : '지금은 주문할 수 없어요') + '</button>';
@@ -3539,25 +3600,42 @@ html[data-mood="night"] .cal-note{color:#E8A38C}
 
   function renderMkPrice(){
     var p = mkCur();
-    var unit = mkPriceOf(p, mkState.method);
+    var qty = mkState.qty;
+    var u = mkUnitOf(p);
+    var goods = mkGoodsOf(p, mkState.method, qty);
+    var ship = mkShipFeeOf(p, mkState.method, qty);
     if (mkPriceRowsEl){
       if (!p){
         mkPriceRowsEl.innerHTML = '<li><span>지금은 주문할 수 있는 품목이 없습니다</span><b>—</b></li>';
       } else {
-        mkPriceRowsEl.innerHTML =
-          '<li><span>' + mkEsc(p.name) + ' × ' + mkState.qty + mkUnitOf(p) + '</span><b>' + adminMoney(unit * mkState.qty) + '원</b></li>' +
-          '<li><span>수령 방식 · ' + (mkState.method === 'pickup' ? '펜션 직접 수령' : '택배 발송') + '</span><b>' +
-            (mkState.method === 'pickup' ? '현장 수령가' : '택배비 포함') + '</b></li>';
+        var rows = '<li><span>' + mkEsc(p.name) + ' × ' + qty + u + '</span><b>' + adminMoney(goods) + '원</b></li>';
+        if (mkState.method !== 'pickup' && p.ship_fee > 0){
+          rows += '<li><span>택배비' + (ship > 0 ? '' : ' · 무료 조건 충족') + '</span><b>' +
+            (ship > 0 ? adminMoney(ship) + '원' : '0원') + '</b></li>';
+        }
+        rows += '<li><span>수령 방식 · ' + (mkState.method === 'pickup' ? '펜션 직접 수령' : '택배 발송') + '</span><b>' +
+          (mkState.method === 'pickup' ? '현장 수령가' : (p.ship_fee > 0 ? (ship > 0 ? '택배비 포함' : '택배비 무료') : '택배비 포함')) + '</b></li>';
+        mkPriceRowsEl.innerHTML = rows;
       }
     }
-    if (mkTotalEl) mkTotalEl.textContent = p ? adminMoney(unit * mkState.qty) + '원' : '—';
-    if (mkPriceTagEl) mkPriceTagEl.textContent = mkState.method === 'pickup' ? '현장 수령가' : '택배비 포함';
+    if (mkTotalEl) mkTotalEl.textContent = p ? adminMoney(mkTotalOf(p, mkState.method, qty)) + '원' : '—';
+    if (mkPriceTagEl) mkPriceTagEl.textContent =
+      (mkState.method === 'pickup') ? '현장 수령가' :
+      ((p && p.ship_fee > 0 && ship === 0) ? '택배비 무료' : '택배비 포함');
     if (mkPriceNoteEl){
       var d = mkPriceOf(p, 'delivery'), k = mkPriceOf(p, 'pickup'), t = '';
       if (p){
         if (mkState.method === 'pickup'){
           t = '펜션에서 직접 받으시는 가격이에요.';
           if (d > 0) t += ' 택배로 받으시면 ' + adminMoney(d) + '원(택배비 포함)입니다.';
+        } else if (p.ship_fee > 0){
+          var gu = mkGoodsUnitOf(p), th = mkFreeShipOf(p);
+          t = '1' + u + ' ' + adminMoney(gu) + '원에 택배비 ' + adminMoney(p.ship_fee) + '원이 붙어 ' + adminMoney(gu + p.ship_fee) + '원이에요.';
+          if (th){
+            t += ' ' + th + u + ' 이상 주문하시면 택배비가 무료(' + th + u + ' ' + adminMoney(gu * th) + '원)입니다.';
+            if (qty >= th) t += ' 지금 ' + qty + u + '로 계산되어 택배비가 0원이에요.';
+            else t += ' ' + (th - qty) + u + '만 더 고르시면 무료가 됩니다.';
+          }
         } else {
           t = '택배비가 포함된 가격이에요.';
           if (k > 0 && d > k) t += ' 펜션에서 직접 받으시면 ' + adminMoney(k) + '원으로 ' + adminMoney(d - k) + '원이 빠집니다.';
@@ -3572,16 +3650,24 @@ html[data-mood="night"] .cal-note{color:#E8A38C}
     var p = mkCur();
     if (!p) return '지금은 주문할 수 있는 품목이 없습니다.\n전화(010-4277-0381)로 문의해 주세요.';
     var unit = mkPriceOf(p, mkState.method);
+    var u = mkUnitOf(p);
+    var goods = mkGoodsOf(p, mkState.method, mkState.qty);
+    var ship = mkShipFeeOf(p, mkState.method, mkState.qty);
     var lines = ['[농부의아침 직거래 장터 주문]'];
     lines.push('· 품목: ' + p.name);
     if (p.sub) lines.push('· 규격: ' + p.sub);
-    lines.push('· 수량: ' + mkState.qty + mkUnitOf(p));
+    lines.push('· 수량: ' + mkState.qty + u);
     lines.push('· 수령: ' + (mkState.method === 'pickup' ? '펜션에서 직접 수령' : '택배 발송'));
     lines.push('· 받는 분: ' + (mkState.name || '(성함은 문자로 알려드릴게요)'));
     lines.push('· 연락처: ' + (mkState.phone || '(연락처는 문자로 알려드릴게요)'));
     if (mkState.method !== 'pickup') lines.push('· 주소: ' + (mkState.addr || '(주소는 문자로 알려드릴게요)'));
-    lines.push('· 예상 금액: ' + adminMoney(unit * mkState.qty) + '원 (' +
-      (mkState.method === 'pickup' ? '현장 수령가' : '택배비 포함가') + ' · ' + mkUnitOf(p) + '당 ' + adminMoney(unit) + '원)');
+    if (mkState.method !== 'pickup' && p.ship_fee > 0){
+      lines.push('· 예상 금액: ' + adminMoney(goods + ship) + '원 (' + u + '당 ' + adminMoney(mkGoodsUnitOf(p)) +
+        '원 × ' + mkState.qty + ' + 택배비 ' + (ship > 0 ? adminMoney(ship) + '원' : '무료') + ')');
+    } else {
+      lines.push('· 예상 금액: ' + adminMoney(goods) + '원 (' +
+        (mkState.method === 'pickup' ? '현장 수령가' : '택배비 포함가') + ' · ' + u + '당 ' + adminMoney(unit) + '원)');
+    }
     lines.push('');
     lines.push('입금 계좌와 보내 주실 날짜를 안내해 주세요.');
     return lines.join('\n');
